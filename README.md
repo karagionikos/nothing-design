@@ -1,0 +1,78 @@
+# Nothing Design
+
+[![skills.sh](https://skills.sh/b/karagionikos/nothing-design)](https://skills.sh/karagionikos/nothing-design)
+
+An agent skill that teaches AI coding agents the design judgment behind Nothing's website, nothing.tech: a quiet greyscale field, typefaces with one job each, and a single signal per view. It was built from a hands-on study of the live site on desktop and mobile, and it turns what makes the site distinctive into composition rules that work for any interface, from a launch page to a bank dashboard. It separates the sensibility, which transfers to any brand, from Nothing's own signatures, which stay Nothing's.
+
+## Install
+
+```bash
+npx skills@latest add karagionikos/nothing-design
+```
+
+```bash
+# Install for one agent only
+npx skills@latest add karagionikos/nothing-design -a claude-code
+
+# Install globally, for every project
+npx skills@latest add karagionikos/nothing-design -g
+
+# List the skills in this repository without installing
+npx skills@latest add karagionikos/nothing-design --list
+```
+
+The `skills` CLI requires Node.js 22.20 or later.
+
+### Manual install
+
+Copy `skills/nothing-design/` into `~/.claude/skills/` (personal) or `.claude/skills/` in a project. For other agents, see the [CLI's agent table](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) for their skill directories.
+
+### Update and remove
+
+```bash
+npx skills update
+npx skills remove nothing-design
+```
+
+## Use
+
+The skill activates when you ask for a Nothing-inspired interface, review a UI against that sensibility, or name the look ("Nothing-style", "dot-matrix type", "monochrome with one accent"). In Claude Code you can also call it directly with `/nothing-design`. It does not fire on ordinary UI work; invoke it by name when you want its composition rules on another project.
+
+Example prompts:
+
+- **Create:** "Using nothing-design, build a launch page for our new portable speaker. We have no brand fonts yet."
+- **Refine:** "Use nothing-design to restyle `src/pages/Dashboard.tsx`. Keep our brand colour and fonts; fix the composition."
+- **Review:** "Review the checkout flow with nothing-design at 390 and 1440. Don't change code; give me findings by severity."
+
+## What's inside
+
+| File | Loads |
+| --- | --- |
+| `SKILL.md` | When the skill activates. Workflow, the three modes, sensibility versus signature, 12 composition rules, type, colour, motion, accessibility, core tokens, anti-patterns, checklist and quick reference. |
+| `TOKENS.md` | When the agent sets up or extends a token layer. The full token set, each value marked measured or suggested, plus Tailwind v3/v4 and CSS-in-JS mappings. |
+| `COMPONENTS.md` | Before the agent builds a component. Nav, buttons, pickers, tiles, action bar, dialogs, tabs, accordion, labels, media, forms and empty states, with every state and its motion. |
+| `REVIEW.md` | In Review mode. Procedure, severity scale, rubric, evidence standards and output format. |
+| `EXAMPLES.md` | When adapting to another brand or UI type. Worked examples at low, medium and high dial. |
+
+## Principles at a glance
+
+- **One focal point per viewport.** A product, a headline or one colour; everything else steps back.
+- **One job per typeface.** Display for what matters, a grey sans for reading, small uppercase mono for labels and controls.
+- **Greyscale chrome, colour from content.** The signal colour marks the primary action, the current state or a live status, and nothing else.
+- **Group by tone and space, not by lines.** A 3% tonal step, an 8px radius, no shadows.
+- **A fluid grid with thin gutters.** Twelve columns edge to edge, reading width capped by spans.
+- **Recompose for the thumb.** On mobile the primary action moves to the bottom and carries its key value.
+- **Motion answers the user.** Nothing animates on load or scroll; everything stops under reduced motion.
+- **Accessibility outranks fidelity.** Where the site falls short, the skill teaches the accessible version.
+
+## Research
+
+Every rule traces to [RESEARCH.md](RESEARCH.md): an evidence log of 70 findings from nothing.tech, captured on 27 November 2026 at 390, 768, 1440 and 1920 px, with a rule-to-evidence map and a list of what was deliberately not adopted. The research file stays in the repository and is not installed with the skill.
+
+## Disclaimer
+
+This is an independent study. It is not affiliated with, endorsed by or sponsored by Nothing Technology Ltd. "Nothing" and all related names and marks are trademarks of their respective owners. The repository contains no Nothing fonts, logos, product photography or other assets; where the skill describes Nothing's typefaces, it recommends openly licensed alternatives.
+
+## License
+
+[MIT](LICENSE)

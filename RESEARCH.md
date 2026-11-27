@@ -1,0 +1,210 @@
+# Research log: nothing-design
+
+Evidence behind every rule in `skills/nothing-design/`. This file sits outside the skill folder, so it is never installed with the skill.
+
+## Scope
+
+| Item | Value |
+| --- | --- |
+| Date | 27 November 2026, one session |
+| Primary source | https://nothing.tech/ |
+| Regional store | United Kingdom store (`nothing.tech`, prices in GBP). The site detected a visitor in Greece and offered the Greek store; I chose "Stay on United Kingdom". |
+| Promotional layer live | Black Friday sale (announcement bar, "Black Friday" hero label, "Save £…" badges, strike-through prices) and a student-discount bar. All excluded. |
+| Consent | Non-essential cookies declined ("Disagree and close"). |
+| Transactions | One item added to the cart. No login, account, form submission, newsletter or checkout. |
+| Viewports | 1440×900 and 390×844 for every sampled page; 768×1024 and 1920×1080 on the home page for breakpoints and maximum widths. |
+| Tools | Claude desktop built-in browser (Chromium) for screenshots, keyboard focus, computed styles and DOM reads through JavaScript; the site's three CSS bundles downloaded with `curl` and read as text; headless Microsoft Edge driven by `puppeteer-core` for `prefers-reduced-motion` emulation (the built-in browser cannot emulate it); a Python script for WCAG contrast ratios. |
+| Screenshots | `.research/` (git-ignored). File names are `NN-page-viewport-subject`. |
+| Third-party analyses | None consulted. Every finding below comes from the live site. |
+
+**Labels.** *Observed*: seen on screen. *Measured*: read from computed styles, CSS or the DOM. *Inferred*: my interpretation. Methods: `SS` screenshot, `DOM` computed style or DOM read, `CSS` stylesheet text, `KB` keyboard, `EMU` headless emulation, `CALC` computed from measured values.
+
+## Differences from the brief
+
+- **Fonts.** The brief reported NDot, NType 82 and Lettera Mono. `@font-face` confirms `NType82-Regular`, `NType82-Headline`, `Ndot-Regular`, `Ndot-Bold` and `LatteraMonoLL` (sic), and adds **Geist Variable** and **Geist Mono Variable** (Vercel, SIL OFL 1.1). Newer sections set body text in Geist and labels in Geist Mono; Lettera Mono survives in older components (buy card, footer rows, 404 button). See E01, E07.
+- **Skills CLI docs.** The agent table now lives in `docs/agents.md` of vercel-labs/skills; the README still states Node.js 22.20 or later.
+- **apple-design size.** 287 lines and 22,852 characters, matching the brief's "about 290 lines and 23,000 characters".
+
+## What was left out of the design language
+
+Black Friday and student-discount layers (announcement ticker, sale badges, strike-through prices, the "Black Friday" hero label); the region-selector modal (regional); the consent manager, the support page's chat widget, analytics and payment scripts, embedded video players (third-party); the Shopify checkout (commerce platform). The Support Centre (`/pages/support-centre`) runs on an older template with a different header and type set; it is used only as secondary confirmation and nothing is adopted from it alone.
+
+## Evidence log
+
+| ID | Finding | Label | URL · viewport · date · method |
+| --- | --- | --- | --- |
+| E01 | `@font-face` declares NType82-Regular, NType82-Headline, Ndot-Regular (weight 55), Ndot-Bold (57), LatteraMonoLL, Geist Variable and Geist Mono Variable (both 100–900, woff2-variations). | Measured | nothing.tech CSS bundle `CgHGY3iP.css` · n/a · 2026-11-27 · CSS |
+| E02 | Display headlines use NType82 at 48px, line-height 1.0, weight 400 at ≥768px; 32px/1.0 at 390px; section h2 is 40px at 768px. | Measured | `/`, `/collections/audio`, `/headphone-1-pro-nyc-launch-event` · 1440, 768, 390 · 2026-11-27 · DOM |
+| E03 | Type-scale utilities: display 40/48/60px (lh 1); heading 20/24/32px (lh 1.2/1.1/1); subheading 14/16/18px (lh 1.4); body 14/16/20px (lh 1.4/1.3/1.2); mono 11/12/14/16px (lh 1.25); dot-matrix display 30/40/60px and heading 14–20px (lh 1). | Measured | CSS bundle · n/a · 2026-11-27 · CSS |
+| E04 | Utility text is Geist Mono, uppercase, letter-spacing normal: 12px for buttons and links ("Shop now", "Discover"), 14px for the nav and category labels, 11px for the announcement bar. | Measured | `/`, `/collections/audio`, `/products/headphone-1-pro` · 1440, 390 · 2026-11-27 · DOM |
+| E05 | Body text is Geist: 16px/1.3 in #595A5A on light pages; 14px/1.4 in #9B9D9D and 16px in #D8D9D9 on dark pages. Body is never uppercase. | Measured | `/`, `/products/headphone-1-pro`, `/nothing-os` · 1440 · 2026-11-27 · DOM |
+| E06 | The dot-matrix face (Ndot) names things and never sets sentences or primary buttons: collection title 40px, product names 20px (Ndot-Bold, 16px in lists), footer nav 40px, the "404" numeral 40px, mobile menu items 30px, date labels 16–20px. | Measured | `/`, `/collections/audio`, 404, mobile menu · 1440, 390 · 2026-11-27 · DOM |
+| E07 | Two component generations coexist: older `type-callout` (Lettera Mono 11px uppercase) on the phone buy card, the 404 button and footer rows; newer `text-mono-*` (Geist Mono) elsewhere. | Measured; generations Inferred | `/products/phone-4a-pro`, 404, footer · 1440 · 2026-11-27 · CSS, DOM |
+| E08 | Letter-spacing is `normal` on every measured text style, including uppercase mono labels and 48px display. | Measured | all sampled pages · 1440, 390 · 2026-11-27 · DOM |
+| E09 | Editorial body measure is 576px at 16px (about 70 characters per line); the lead paragraph is NType 32px; pull quotes 32px. | Measured | `/headphone-1-pro-nyc-launch-event` · 1440 · 2026-11-27 · DOM |
+| E10 | Parenthesised indices "( 1 )", "( 2 )" in the dot-matrix face (16px) mark sections and image callouts. | Observed, Measured | `/about`, `/nothing-os`, `/products/cmf-speaker-m` · 1440 · 2026-11-27 · SS, DOM |
+| E11 | A place-and-date label (dot-matrix, 16–20px, uppercase) sits in column 1 while the headline it belongs to starts mid-grid. | Observed | `/` editorial strip, `/headphone-1-pro-nyc-launch-event` · 1440 · 2026-11-27 · SS (`08-…`, `33-…`) |
+| E12 | Root colour tokens (RGB triplets): greyscale 100 #F4F4F4, 150 #EDEDED, 200 #D8D9D9, 300 #CBCCCC, 400 #BEC0C0, default #B1B3B3, 600 #9B9D9D, 700 #858787, 800 #6F7070, 900 #595A5A, 1000 #3C3C3C, black #040404, white #FFFFFF, dark-mode #040404 and #181818; accents yellow #FFC700, red #C8102E, blue #002F6C. | Measured | CSS bundle · n/a · 2026-11-27 · CSS |
+| E13 | Light pages sit on #F4F4F4. Flagship audio and Nothing OS pages are fully dark (`html.dark`, #040404); the editorial page uses #181818. | Measured | `/`, `/products/headphone-1-pro`, `/nothing-os`, editorial · 1440 · 2026-11-27 · DOM |
+| E14 | Yellow marks action and state only: checkout button fill, selected tab text (`aria-selected="true"`) on dark, selected thumbnail border on dark, keyboard focus outline, 8–12px dot markers on About images, the Playground primary button. | Measured, Observed | cart panel, `/products/headphone-1-pro`, `/about`, playground · 1440, 390 · 2026-11-27 · DOM, SS |
+| E15 | Red appears in the interface once: a 16–24px square (#C6102E) pulsing before the About statement (opacity 1 → 0.5, 2s). Other red is in product photography. | Measured | `/about` · 1440, 390 · 2026-11-27 · DOM |
+| E16 | Blue #002F6C appears only as the "( Read More )" link colour on the legacy Support Centre. | Measured | `/pages/support-centre` · 1440 · 2026-11-27 · DOM |
+| E17 | On the CMF sub-brand pages the interface stays greyscale; colour arrives only through the saturated product photography. | Observed | `/collections/cmf`, `/products/cmf-speaker-m` · 1440 · 2026-11-27 · SS (`42-…`, `43-…`) |
+| E18 | Contrast: #595A5A on #F4F4F4 6.29:1; #6F7070 4.52:1; #858787 3.28:1 (used for 14px spec text on the CMF product page, fails AA); #9B9D9D on #040404 7.52:1; yellow on #F4F4F4 1.42:1, on white 1.56:1, on black 13.10:1; red on #F4F4F4 5.35:1, on black 3.48:1; #EDEDED tile on #F4F4F4 1.06:1. | Measured | values from E12, E28 · n/a · 2026-11-27 · CALC |
+| E19 | Grid: 6 columns below 768px, 12 at 768px and up; 8px column gap; 8px outer padding; no max-width wrapper (grid 1425px wide at 1440, 1905px at 1920). | Measured | `/` · 390, 768, 1440, 1920 · 2026-11-27 · DOM |
+| E20 | Breakpoints in CSS: 400, 640, 768, 914, 1024, 1280, 1536, 1792px. Hover-only styles sit behind `@media (hover: hover)`. | Measured | CSS bundle · n/a · 2026-11-27 · CSS |
+| E21 | Section rhythm: 96px (below 768) / 144px (768 and up) between home sections; 40, 64 and 96px row gaps inside sections; dark bands padded 96/144px at the top. | Measured | `/` · 1440, 390 · 2026-11-27 · DOM |
+| E22 | Spans: section headers and the nav use the centre 6 columns (start 4); the category row spans 10 (start 2); the "Make it yours" gallery breaks the grid on purpose with spans 5@1, 5@8 and 3@7. | Measured | `/` · 1440 · 2026-11-27 · DOM, SS (`06-…`) |
+| E23 | The home hero is 100% of the viewport height at 1440 (900px) and 82% at 390 (693 of 844px). | Measured | `/` · 1440, 390 · 2026-11-27 · DOM |
+| E24 | Nav width: full width at 390, 8 columns (489px) at 768, 6 columns (701px) at 1440, capped at 45rem (720px) from 1280 (621px at 1280, 720px at 1920). Inline nav links replace the menu button at 1280px; at 1024 the menu button still shows. | Measured | `/` · 390, 768, 1024, 1280, 1440, 1920 · 2026-11-27 · DOM |
+| E25 | Display type stops at 48px at 1920; extra width goes to margins and image size. | Measured | `/` · 1920 · 2026-11-27 · DOM, SS (`58-…`) |
+| E26 | The About page uses its own grid: 12 columns, 16px gap, 16px padding, background #F5F5F5. | Measured | `/about` · 1440 · 2026-11-27 · DOM |
+| E27 | Home sequence alternates density and tone every one or two sections: full-bleed hero → dense light category row → dark CTA band → asymmetric light gallery → dark product hero → text strip → full-bleed story → two-up cards → full-bleed story → text strip → grey value-props band → dark newsletter → black footer. | Measured, Observed | `/` · 1440 · 2026-11-27 · DOM, SS (`03-…` to `12-…`) |
+| E28 | Product tiles: #EDEDED on #F4F4F4, radius 8px, no border or shadow, product cutout centred, dot-matrix name, price, swatches. The whole tile is the link via an `::after` overlay whose focus outline follows the 8px radius. | Measured | `/collections/audio`, `/collections/cmf` · 1440, 390 · 2026-11-27 · DOM |
+| E29 | Frosted surfaces all use `backdrop-filter: blur(45px)` with tints: white 80% (nav, cart panel, buy card), grey-900 5% (selectors), grey-900 or grey-1000 60% (dark). | Measured | CSS bundle, `/products/phone-4a-pro`, cart panel · 1440 · 2026-11-27 · CSS, DOM |
+| E30 | Radii: 4px (nav, cart panel, newer buttons), 6px (buy-card buttons and selectors), 8px (tiles, buy card), full pill only on Playground and the legacy support page. | Measured | `/`, `/products/phone-4a-pro`, `/collections/audio` · 1440 · 2026-11-27 · DOM, CSS |
+| E31 | No box-shadow on the nav, tiles, cards, buy card or cart panel. | Measured | same pages · 1440 · 2026-11-27 · DOM |
+| E32 | Footer: a stack of 40px dot-matrix links, then a narrow column of utility rows (11px mono uppercase, icon right) on dark tiles, then a row of small links. Same structure at 390, full width. | Observed, Measured | footer on all pages · 1440, 390 · 2026-11-27 · SS (`12-…`, `56-…`) |
+| E33 | Hero text sits bottom-left over a gradient scrim: `linear-gradient(to top, rgba(4,4,4,.6), transparent)` covering 50% of the height at ≥768 and 75% below. | Measured | `/` · 1440, 390 · 2026-11-27 · DOM |
+| E34 | Product imagery: cutouts centred on a flat grey tile or a black field, no props; colour variants lined up in a row with a floor reflection. | Observed | `/collections/audio`, `/products/headphone-1-pro`, `/products/phone-4a-pro` · 1440 · 2026-11-27 · SS (`22-…`, `29-…`, `20-…`) |
+| E35 | Lifestyle imagery: person cutouts on the page tone (phone page), full-bleed scenes (home stories, Community), staggered and overlapping editorial images that bleed off the edge (editorial, About). | Observed | `/products/phone-4a-pro`, `/headphone-1-pro-nyc-launch-event`, `/about` · 1440, 390 · 2026-11-27 · SS |
+| E36 | Hero art direction changes per breakpoint: three products at 1440, one product at 768, a tighter crop at 390. | Observed | `/` · 1440, 768, 390 · 2026-11-27 · SS (`03-…`, `57-…`, `15-…`) |
+| E37 | Dot-grid texture: a fixed full-viewport layer of 1px white dots, pitch (viewport − 64px) / 12 (113px at 1440, 153px at 1920), opacity 0.3, `mix-blend-mode: difference`, `pointer-events: none`. | Measured | `/` · 1440, 1920 · 2026-11-27 · DOM |
+| E38 | "+" registration marks in the page corners and a stack of small squares on the right edge as a section-progress indicator (active square red). | Observed | `/about` · 1440, 390 · 2026-11-27 · SS (`36-…`, `53-…`) |
+| E39 | Floating nav: frosted white 80%, radius 4px, padding 16px, 14px mono uppercase links, 32×32px icon buttons. It slides up out of view on scroll down (`translateY(-95px)`, 0.476s `cubic-bezier(.4,0,.2,1)`) and returns on scroll up. | Measured, Observed | `/` · 1440 · 2026-11-27 · DOM, SS |
+| E40 | Hovering one nav item dims its siblings to 60% opacity, only under `(hover: hover)`; nav links transition opacity over 150ms. | Measured | `/` · 1440 · 2026-11-27 · CSS, DOM |
+| E41 | Small mono links are underlined on touch devices; under `(hover: hover)` the underline is transparent until hover or focus (300ms colour transition). | Measured | `/` announcement links · 1440 · 2026-11-27 · CSS |
+| E42 | Buttons: newer set is a white or black fill, 12px mono uppercase plus a chevron, radius 4px, about 39px tall; the buy card's button is black, 11px mono uppercase, 48px tall, radius 6px, hover background black at 80%, 200ms. | Measured | `/`, `/products/phone-4a-pro` · 1440 · 2026-11-27 · DOM |
+| E43 | Option selectors (colour, storage) are 48px-tall frosted grey buttons with a chevron, two per row. | Measured | `/products/phone-4a-pro` · 1440, 390 · 2026-11-27 · DOM, SS (`18-…`, `51-…`) |
+| E44 | Sticky buy bar at the bottom: product name left, Overview/Specs tabs, price, colour select, "Add to bag". At 390 it becomes a card with a full-width "price · Buy" button. | Observed | `/products/headphone-1-pro`, `/products/cmf-speaker-m` · 1440, 390 · 2026-11-27 · SS (`22-…`, `49-…`) |
+| E45 | Specs are accordion rows: 14–16px mono label, chevron right. | Observed | `/products/headphone-1-pro` · 1440 · 2026-11-27 · SS (`27-…`) |
+| E46 | Cart panel opens under the nav at the nav's width (701px), frosted white 80%, radius 4px, over a scrim of #3C3C3C at 54%. Focus stays on the "Add to bag" trigger and the panel has no `role="dialog"` or `aria-modal`. | Measured | `/products/cmf-speaker-m` · 1440 · 2026-11-27 · DOM, SS (`44-…`) |
+| E47 | Quantity steppers measure 23.2×24.5px (labelled "Decrease/Increase quantity"); nav icon buttons 32×32px; mobile menu items 21px tall on a ~27px pitch. | Measured | cart panel, `/` · 1440, 390 · 2026-11-27 · DOM |
+| E48 | Empty cart: one 24px serif sentence, one black button ("Continue shopping"), a row of mono category links as ways out. | Observed, Measured | `/cart` · 1440 · 2026-11-27 · SS (`41-…`), DOM |
+| E49 | 404: a 40px dot-matrix "404" above a white dialog-like card with a serif heading, a one-sentence explanation and a full-width black "Back to home" button. | Observed, Measured | 404 · 1440 · 2026-11-27 · SS (`46-…`), DOM |
+| E50 | Mobile menu: a frosted panel under the nav bar with 30px dot-matrix uppercase items, chevrons on items with submenus; the menu button toggles `aria-expanded`. | Measured, Observed | `/` · 390 · 2026-11-27 · DOM, SS (`16-…`) |
+| E51 | Collection filters: a row of mono uppercase links with the current one underlined at 1440; at 390 the row becomes a single dropdown plus "Filter & sort". | Observed | `/collections/audio` · 1440, 390 · 2026-11-27 · SS (`28-…`, `52-…`) |
+| E52 | Phone product page opens as an "explore" field: small labelled thumbnails scattered around a central cutout, with a frosted buy card (max-width 576px) pinned bottom-centre. | Observed, Measured | `/products/phone-4a-pro` · 1440 · 2026-11-27 · SS (`17-…`), DOM |
+| E53 | Transition durations in CSS: 100, 150, 200, 220, 300 and 500ms; default easing `cubic-bezier(.4,0,.2,1)`; one custom curve `cubic-bezier(.74,0,.19,.99)` at 220ms. | Measured | CSS bundle · n/a · 2026-11-27 · CSS |
+| E54 | Category images scale to 1.05 over 500ms on hover, only at ≥1024px; the transition is removed under reduced motion (`transition-property: none`). | Measured | `/` · 1440 · 2026-11-27 · CSS, EMU |
+| E55 | No load or scroll-reveal animations were running after load on home or the audio product page; sections are static until interacted with (header, carousels and the promo ticker aside). | Measured | `/`, `/products/headphone-1-pro` · 1440 · 2026-11-27 · EMU (`document.getAnimations()`) |
+| E56 | Overflowing single-line labels scroll sideways (`scroll-overflow` keyframes) only under `prefers-reduced-motion: no-preference`; under `reduce` they wrap (`white-space: normal`). | Measured | CSS bundle · n/a · 2026-11-27 · CSS |
+| E57 | Under `prefers-reduced-motion: reduce` the About page's red square keeps pulsing (it uses an unconditional `animate-pulse`) and the promo ticker keeps sliding. | Measured | `/about`, `/` · 1440 · 2026-11-27 · EMU (`.research/rm-about/`, `.research/rm-home/`) |
+| E58 | A smooth-scroll script is active (`html.lenis`); its code reads `prefers-reduced-motion: reduce`. | Measured; effect Inferred | `/` · 1440 · 2026-11-27 · DOM, JS bundle text |
+| E59 | Keyboard focus: 2px solid #FFC700 outline, offset 2–4px. On the white nav it measures 1.56:1 against the bar (fails the 3:1 focus-indicator minimum); on black it is 13.1:1. | Measured | `/` · 1440 · 2026-11-27 · KB, DOM, SS (`14-…`) |
+| E60 | Headlines are sentence case, short, often a fragment ending in a full stop ("Make it yours."); nav and button labels are one or two words; product names carry parenthesised model numbers. | Observed | `/`, `/collections/audio` · 1440 · 2026-11-27 · SS |
+| E61 | Empty and error states use one plain sentence plus one action ("Your cart is empty" + "Continue shopping"; 404 explanation + "Back to home"). | Observed | `/cart`, 404 · 1440 · 2026-11-27 · SS |
+| E62 | Mobile recomposition of the cart: the line item turns from a vertical tile into a horizontal row (image left, details right); the order-total row disappears and the price moves into the checkout button ("£79 · Checkout"). | Observed | `/cart` · 390 vs 1440 · 2026-11-27 · SS (`55-…`, `45-…`) |
+| E63 | Mobile recomposition of the home categories: a horizontal scroll-snap row (`snap-x snap-mandatory`, bleeding 8px past the margin) below 1024px, a 4-column grid above. | Measured | `/` · 390, 1440 · 2026-11-27 · DOM |
+| E64 | The collection title is centred at 1440 and left-aligned at 390. | Observed | `/collections/audio` · 1440, 390 · 2026-11-27 · SS (`28-…`, `52-…`) |
+| E65 | Audio product sequence: centred headline + link + product render, 3-up feature cards (24px serif title, 14px grey body), a frosted info bar, centred headline sections, app cards, specs accordion. Pacing comes from alternating one-object sections with three-up grids. | Observed | `/products/headphone-1-pro` · 1440 · 2026-11-27 · SS (`22-…` to `27-…`) |
+| E66 | The interface is information-sparse on marketing pages (one headline and one action per viewport) and dense on product specs and the cart (14px rows, 8px gaps). | Observed, Measured | `/`, `/products/headphone-1-pro`, `/cart` · 1440 · 2026-11-27 · SS, DOM |
+| E67 | Secondary: Playground uses the same three voices (dot-matrix, display serif, Geist Mono) on #F2F2F2 with a faint grid, scattered objects around a central serif headline, and a yellow primary button. | Observed, Measured | https://playground.nothing.tech/ · 1440 · 2026-11-27 · SS (`48-…`), DOM |
+| E68 | Secondary: Community repeats the home hero pattern (full-bleed photo, serif headline bottom-left, dot-matrix label above, white button plus text link). | Observed | `/community` · 1440 · 2026-11-27 · SS (`47-…`) |
+| E69 | Under reduced motion, hover zoom stops (E54) and overflow labels wrap (E56): the site removes decorative motion rather than replacing it. | Measured; pattern Inferred | `/` · 1440 · 2026-11-27 · EMU, CSS |
+| E70 | Images carry an `lqip` class and appear as blurred low-resolution placeholders until loaded; no skeleton shimmer was seen. | Measured (class), Observed (blur) | `/`, `/headphone-1-pro-nyc-launch-event`, `/nothing-os` · 1440 · 2026-11-27 · DOM, SS (`33-…`, `30-…`) |
+
+## Coverage
+
+Each coverage area and composition lens, with the pages that evidence it (at least two each).
+
+| Area or lens | Evidence | Pages |
+| --- | --- | --- |
+| Design philosophy | E27, E55, E66, E17 | home, audio product, CMF, cart |
+| Composition | E22, E27, E52, E65 | home, phone product, audio product |
+| Typography | E01–E11 | home, collection, editorial, About, OS, 404 |
+| Colour | E12–E18 | home, audio product, About, cart, CMF, support |
+| Spacing and layout | E19–E26 | home, About, editorial |
+| Imagery and art direction | E33–E37 | home, collections, phone and audio products, editorial, About |
+| Components and interaction | E39–E52, E70 | home, products, collection, cart, 404, editorial |
+| Motion | E39, E40, E53–E58 | home, About, audio product |
+| Responsive behaviour | E19, E23, E24, E36, E44, E51, E62–E64 | home, collection, cart, audio product |
+| Accessibility | E18, E46, E47, E57, E59 | home, About, cart, CMF product |
+| Voice and naming | E60, E61 | home, collection, cart, 404 |
+| Focal point | E23, E33, E34, E49 | home, audio product, 404 |
+| Grid and edges | E19, E22, E24, E26 | home, About |
+| Scale contrast | E02, E09, E25 | home, editorial, collection |
+| Space and density | E21, E66, E09 | home, audio product, cart, editorial |
+| Grouping | E28, E29, E31, E32 | collection, phone product, cart, footer |
+| Sequence | E27, E65 | home, audio product |
+| Signal | E14, E15, E40 | cart, audio product, About, home |
+| Type roles | E02–E06 | home, collection, product pages, 404 |
+| Framing | E33–E36 | home, collection, products, editorial |
+| Recomposition | E36, E44, E51, E62–E64 | home, audio product, collection, cart |
+
+## Decisions and trade-offs
+
+| Pattern | Decision behind it (Inferred) | What it gives up |
+| --- | --- | --- |
+| Greyscale chrome, colour from product (E12, E17) | The product is the only saturated thing, so it is always the focal point. | Colour-coding and brand warmth in the interface itself. |
+| Three fixed type voices (E02–E06) | A face that always does the same job becomes a cue the reader learns. | Expressive variety; long dot-matrix or mono text is hard to read, so their use stays short. |
+| Edge-to-edge grid, 8px gutters (E19) | Imagery feels large and the layout technical, like a spec sheet. | Comfortable reading widths by default; spans must cap them (E09). |
+| Tonal tiles, no borders or shadows (E28, E31) | Groups without adding outlines; the page stays flat. | Clear affordance: a tile reads as a container, not as a button. |
+| Floating frosted chrome that hides on scroll (E29, E39) | Content gets the full viewport; chrome feels like a tool on top. | Persistent wayfinding; focus can land under a hidden bar if not handled. |
+| One viewport per idea, 144px between sections (E21, E23) | Each section has a single focal point. | Density; long scroll to reach information. |
+| Dense spec and cart areas (E45, E66) | Once the shopper is deciding, information beats atmosphere. | Visual consistency with the marketing sections. |
+
+## Rule-to-evidence map
+
+Each rule in `SKILL.md` and its strongest evidence. Values marked † in the skill are suggestions, not measurements.
+
+| Skill rule | Evidence |
+| --- | --- |
+| Through-line and Core Idea | E12, E17, E02–E06, E28, E29, E55 |
+| §1 Sensibility vs signature table | E01, E06, E10, E12, E14, E15, E37, E38, E60 |
+| C1 One focal point per viewport | E23, E33, E34, E49, E27 |
+| C2 Fluid 12-column grid, thin gutters | E19, E22, E24 |
+| C3 Cap reading width with spans | E09, E22, E25 |
+| C4 Group by tone, not by line | E28, E29, E31, E32 |
+| C5 Steep, short type scale | E02, E03, E25 |
+| C6 One job per typeface | E02, E04, E05, E06 |
+| C7 Spend the signal once per view | E14, E15, E17 |
+| C8 Space by purpose | E21, E66 |
+| C9 Annotate, don't decorate | E10, E11, E45 |
+| C10 Float chrome, keep content clear | E39, E44, E46, E59 |
+| C11 Recompose for the thumb | E44, E51, E62, E63, E64, E36 |
+| C12 Isolate imagery | E33, E34, E35 |
+| §3 Typography values and alternatives | E01–E08; font licences checked in google/fonts (`ofl/`) and vercel/geist-font |
+| §4 Colour and surfaces | E12, E13, E14, E18, E28–E31 |
+| §5 Imagery and art direction | E33–E37 |
+| §6 Components and copy | E39–E52, E60, E61, E70; full set in COMPONENTS.md |
+| §7 Motion values | E39, E40, E41, E53–E58, E69 |
+| §8 Accessibility corrections | E18, E46, E47, E57, E59 |
+| §9 Tokens | E03, E12, E19, E21, E29, E30, E53 |
+| Anti-patterns | E31, E14, E55, E57, E59, E06 |
+| §1 dial for a new brand with no assets (Medium) | Design judgment added after dogfooding; no site evidence |
+| C1 "a three-up row of equals may share focus" | E65 (three-up feature cards on the audio page) |
+| C5 "≤ 3 sizes at 16px or more per viewport" | E02, E03; replaces an earlier "≤ 4 sizes per screen" that the site's own pages contradicted |
+| C10 `scroll-padding` for chrome | Technique, not site evidence; the site's sticky buy bar has no equivalent (E44, E59) |
+| C11 "drop the in-page duplicate" | E44 (on mobile the buy bar carries the only Buy button) |
+| §4 status colours | Design judgment added after dogfooding; the site shows no error states beyond the 404 (E49) |
+| §8 muted text on tiles | E18 plus CALC: #6F7070 on #EDEDED is 4.24:1 |
+
+## Not adopted
+
+| Item | Reason |
+| --- | --- |
+| Nothing's typefaces (NType 82, Ndot, Lettera Mono), the NOTHING wordmark, Glyph light patterns, product names and photography | Nothing's property or licensed to Nothing. The skill describes the role each plays and recommends OFL alternatives. |
+| Yellow focus ring on light surfaces (E59) | 1.4–1.6:1 against light backgrounds, below the 3:1 minimum. The skill teaches a two-tone ring. |
+| #858787 (greyscale-700) for small text on light (E18) | 3.28:1, below 4.5:1. The skill stops body grey at #595A5A (6.29:1) and caps muted text at #6F7070. |
+| Cart panel without dialog semantics or focus management (E46) | Fails keyboard and screen-reader users. The skill specifies a modal dialog with focus moved in and returned. |
+| Sub-24px steppers and 21px menu items (E47) | Below or at the edge of the 24×24px target minimum. The skill sets 44px controls on touch. |
+| Pulsing indicator and promo ticker that ignore reduced motion (E57) | Both should stop under `reduce`. The skill gates every loop behind `prefers-reduced-motion: no-preference`. |
+| Underlines hidden until hover (E41) | Inline links would rely on colour or position alone. The skill keeps underlines on inline links and drops them only on standalone, clearly styled controls. |
+| Smooth-scroll hijacking (E58) | Replaces native scrolling for no compositional gain; native scroll is faster and respects user settings. |
+| Two mono faces at once (E07) | An inconsistency between component generations, not a decision. The skill uses one utility face. |
+| Dot-grid overlay with `mix-blend-mode: difference` (E37) | Signature, not sensibility, and it lowers contrast where dots cross text. Offered only at the high dial, under text, never over it. |
+| Blue link colour, dashed rules and outline pills from the Support Centre (E16) | Legacy template, inconsistent with the main system. |
+| Black Friday and student-discount layers, region modal, consent manager, chat widget, video players, checkout | Promotional, regional or third-party; see "What was left out". |
+| Framework, CSS utility library, smooth-scroll library | Implementation details visible in class names or code; not presented as Nothing's design. |
+
+## Limitations
+
+- One session on one date; the site changes often, and a sale was live.
+- Served the UK store from a Greek IP; other regions may differ in copy and layout.
+- Screenshots were downscaled for capture (0.4–0.8 scale); measurements come from the DOM at full resolution.
+- `prefers-reduced-motion` was emulated in headless Edge on three pages (home, About, audio product), not on every page; the rest relies on the CSS rules in E54, E56.
+- Hover states were read from CSS and computed styles; a programmatic scroll hid the nav during the hover capture, so nav hover was not seen on screen.
+- Some lazy-loaded images were blank in captures (Nothing OS, editorial); layout and type were still measurable.
+- No screen-reader pass; accessibility findings come from the DOM, keyboard focus and contrast maths.
+- The 404 and Support Centre pages were not captured at 390px.
