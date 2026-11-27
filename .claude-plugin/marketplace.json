@@ -1,0 +1,14 @@
+{
+  "name": "nothing-design",
+  "description": "A single-plugin marketplace for the nothing-design skill.",
+  "owner": {
+    "name": "karagionikos"
+  },
+  "plugins": [
+    {
+      "name": "nothing-design",
+      "source": "./",
+      "description": "Nothing's web design language (nothing.tech), distilled into portable composition rules for creating, refining and reviewing interfaces."
+    }
+  ]
+}

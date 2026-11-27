@@ -23,6 +23,12 @@ npx skills@latest add karagionikos/nothing-design --list
 
 The `skills` CLI requires Node.js 22.20 or later.
 
+### Claude Code plugin
+
+```
+/plugin install nothing-design --marketplace karagionikos/nothing-design
+```
+
 ### Manual install
 
 Copy `skills/nothing-design/` into `~/.claude/skills/` (personal) or `.claude/skills/` in a project. For other agents, see the [CLI's agent table](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) for their skill directories.
