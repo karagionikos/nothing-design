@@ -17,8 +17,6 @@ npx skills@latest add karagionikos/nothing-design
 npx skills@latest add karagionikos/nothing-design -a claude-code
 # Install globally, for every project
 npx skills@latest add karagionikos/nothing-design -g
-# List the skills in this repository without installing
-npx skills@latest add karagionikos/nothing-design --list
 ```
 
 The `skills` CLI requires Node.js 22.20 or later.
@@ -45,11 +43,7 @@ Copy `skills/nothing-design/` into `~/.claude/skills/` (personal) or `.claude/sk
 
 ### If you already have a skill with this name
 
-Other repositories publish skills called `nothing-design`, and two skills with one name overwrite each other in the same folder. Install this one under another name:
-
-```bash
-npx skills@latest add karagionikos/nothing-design --skill nothing-design --rename <new-name>
-```
+Other repositories publish skills called `nothing-design`, and two skills with one name overwrite each other in the same folder. To install this one under another name, add `--skill nothing-design --rename <new-name>` to the install command.
 
 ## Use
 
@@ -119,7 +113,7 @@ The first prompt said "without copying it" and came out at the medium dial, so t
 
 </details>
 
-Review mode, on the library's *before* page, unedited:
+From Review mode on the library's *before* page: the summary and the titles of the first three findings, unedited.
 
 > **Summary:** Text is readable, buttons are large and the loans are listed by due date. The biggest risk is that "Renewed" is shown although nothing is saved. On a phone, the header and menu take a quarter of the first screen, and after "Renew all" the one book still to be returned is easy to miss.
 >
