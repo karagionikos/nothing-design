@@ -1,0 +1,32 @@
+name: nothing.tech has changed
+description: A value or pattern the skill attributes to the site no longer matches it.
+title: "Site changed: "
+labels: ["documentation"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      placeholder: https://nothing.tech/
+    validations:
+      required: true
+  - type: input
+    id: viewport
+    attributes:
+      label: Viewport and date
+      placeholder: 1440×900, 29 December 2026
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What changed
+      description: The old value, the new one, and how you measured it (computed style, CSS, screenshot).
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Evidence ID
+      description: The row in RESEARCH.md, if you found it.
+      placeholder: E54

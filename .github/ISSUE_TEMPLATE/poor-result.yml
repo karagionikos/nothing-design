@@ -1,0 +1,44 @@
+name: The skill gave a poor result
+description: An agent used the skill and the page, refinement or review came out wrong.
+title: "Poor result: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Prompt
+      description: Exactly what you asked. Remove anything private.
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and model
+      placeholder: Claude Code 2.1.358, Sonnet 5.6
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options: [Create, Refine, Review, Not sure]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Skill version
+      description: From the README's Status section, or the date you installed it.
+  - type: textarea
+    id: result
+    attributes:
+      label: What went wrong
+      description: Add a screenshot and its viewport size. For a review, paste the wrong or missing finding.
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule
+      description: The rule it broke, if you know it (C1 to C12, or a section number).
+      placeholder: C7
