@@ -2,7 +2,11 @@
 
 [![skills.sh](https://skills.sh/b/karagionikos/nothing-design)](https://skills.sh/karagionikos/nothing-design)
 
-An agent skill that teaches AI coding agents the design judgment behind Nothing's website, nothing.tech: a quiet greyscale field, typefaces with one job each, and a single signal per view. It was built from a hands-on study of the live site on desktop and mobile, and it turns what makes the site distinctive into composition rules that work for any interface, from a launch page to a bank dashboard. It separates the sensibility, which transfers to any brand, from Nothing's own signatures, which stay Nothing's.
+Asked to build an invented pottery studio's booking page "using nothing-design", an agent that didn't have the skill set the studio's name in dot-matrix type: Nothing's signature, not the studio's. Borrow a look and you copy what belongs to someone else.
+
+Nothing Design is an agent skill built from 80 findings on nothing.tech. It separates the judgment, which travels to any brand, from the signatures, which stay Nothing's. A train operator can use it and still look like a train operator.
+
+Independent study, not affiliated with Nothing. [See the output](#output).
 
 ## Install
 
@@ -90,7 +94,13 @@ To report a poor result or a change on nothing.tech, [open an issue](https://git
 
 ## Research
 
+Another public skill of this name generates interfaces in Nothing's look; this one adapts the approach to brands that keep their own, and also reviews existing pages.
+
 Every rule traces to [RESEARCH.md](RESEARCH.md): 70 findings captured on nothing.tech on 27 November 2026 at 390, 768, 1440 and 1920 px, checked again on 29 December 2026 with ten new ones. It also holds a rule-to-evidence map, the test results, and a list of what was deliberately not adopted. The research file stays in the repository and is not installed with the skill.
+
+## Output
+
+[OUTPUT: filled in Phase 5]
 
 ## Disclaimer
 
