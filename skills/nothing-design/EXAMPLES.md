@@ -23,7 +23,7 @@ Four adaptations at different dial levels, each following the workflow in SKILL.
 **Composition.**
 
 - Focal point: the balance at 48px (32px on mobile) in the serif, top left of the content area, with a 12px mono label above it: `AVAILABLE · GBP`.
-- Grid: 12 columns, 8px gutters; balance and chart in columns 1–8, quick actions in 9–12; transactions span 1–12 below.
+- Grid: 12 columns, 8px gutters; balance and quick actions in columns 1–4, transactions beside them in 5–12; the chart spans 1–12 below.
 - Type: 48 / 16 / 12, three sizes. Transaction rows in the sans at 16px; amounts in mono with `tabular-nums`, right-aligned.
 - Grouping: white panels on #F4F4F4, no borders or shadows; a 1px rule only between transaction rows; 40px between panels, 8px between rows.
 - Signal: green fills one button. Positive and negative amounts use ink and a minus sign, not green and red.
