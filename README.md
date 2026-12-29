@@ -12,15 +12,11 @@ Independent study, not affiliated with Nothing. [See the output](#output).
 
 ```bash
 npx skills@latest add karagionikos/nothing-design
-```
 
-```bash
 # Install for one agent only
 npx skills@latest add karagionikos/nothing-design -a claude-code
-
 # Install globally, for every project
 npx skills@latest add karagionikos/nothing-design -g
-
 # List the skills in this repository without installing
 npx skills@latest add karagionikos/nothing-design --list
 ```
@@ -75,24 +71,11 @@ Example prompts:
 | `REVIEW.md` | In Review mode. Procedure, severity scale, rubric, evidence standards and output format. |
 | `EXAMPLES.md` | When adapting to another brand or UI type. Worked examples at low, medium and high dial. |
 
-## Principles at a glance
-
-- **One focal point per viewport.** A product, a headline or one colour; everything else steps back.
-- **One job per typeface.** Display for what matters, a grey sans for reading, small uppercase mono for labels and controls.
-- **Greyscale chrome, colour from content.** The signal colour marks the primary action, the current state or a live status, and nothing else.
-- **Group by tone and space, not by lines.** A 3% tonal step, an 8px radius, no shadows.
-- **A fluid grid with thin gutters.** Twelve columns edge to edge, reading width capped by spans.
-- **Recompose for the thumb.** On mobile the primary action moves to the bottom and carries its key value.
-- **Motion answers the user.** Content never animates on load or as it scrolls into view, and loops stop under reduced motion.
-- **Accessibility outranks fidelity.** Where the site falls short, the skill teaches the accessible version.
-
-## Status
+## Status and research
 
 Version 1.1.0. The evidence was last checked against nothing.tech on 29 December 2026: of the 70 original findings, 51 held, 18 had changed and one could not be checked. See the [changelog](CHANGELOG.md) for what that changed in the skill, and the [test results](RESEARCH.md#tests) for how it did against the version before.
 
 To report a poor result or a change on nothing.tech, [open an issue](https://github.com/karagionikos/nothing-design/issues/new/choose). To help, read [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Research
 
 Another public skill of this name generates interfaces in Nothing's look; this one adapts the approach to brands that keep their own, and also reviews existing pages.
 
@@ -100,7 +83,49 @@ Every rule traces to [RESEARCH.md](RESEARCH.md): 70 findings captured on nothing
 
 ## Output
 
-[OUTPUT: filled in Phase 5]
+Every brand, person, book and product here is invented. Pages by Claude Code 2.1.358 with Claude Sonnet 5.6 and skill 1.1.0, 29 December 2026, shown as whole 1440×900 viewports. [Exact prompts and the full findings](output/README.md).
+
+### A train operator, refined at the low dial
+
+| Before: the page it was given | With the skill |
+| --- | --- |
+| ![Delay dashboard: four equal cards, a wide hourly chart, and the departures cut off below it, at 1440](output/railway-before-1440.webp) | ![The same dashboard led by 418 delay minutes, with all ten departures beside it, at 1440](output/railway-after-1440.webp) |
+
+Rules at work: C1, C4, C7, C11. Still not right: the chart draws all of today in plum, which C7 reserves for one action or state.
+
+### A library account, refined at the low dial
+
+| Before: the page it was given | With the skill |
+| --- | --- |
+| ![My loans page: a teal menu bar, six loans in a bordered table, and three bordered cards beside it, at 1440](output/library-before-1440.webp) | ![The same page led by the headline 1 book overdue, 1 due tomorrow, with one filled Renew all button, at 1440](output/library-after-1440.webp) |
+
+A brief the skill had never been tested on. Rules at work: C1, C4, C7, C11. Still not right: the header is off the column grid (C2), and the new headline is not in the library's copy.
+
+### A bedside radio, created at the medium dial
+
+| Before: the same prompt, no skill | With the skill |
+| --- | --- |
+| ![Launch page for the Lull radio in a bold sans, with a black pill button, at 1440](output/radio-before-1440.webp) | ![The same radio in a quiet serif layout, with small mono labels and one orange Pre-order button, at 1440](output/radio-after-1440.webp) |
+
+The brief asked for the spirit of nothing.tech without copying it. Rules at work: C5, C6, C7, C11, C12. Still not right: the hero leaves a hole between the claim and the price.
+
+<details><summary>The same pages at 390×844</summary>
+
+| Before | With the skill |
+| --- | --- |
+| ![Delay dashboard: four equal cards, a wide hourly chart, and the departures cut off below it, at 390](output/railway-before-390.webp) | ![The same dashboard led by 418 delay minutes, with all ten departures beside it, at 390](output/railway-after-390.webp) |
+| ![My loans page: a teal menu bar, six loans in a bordered table, and three bordered cards beside it, at 390](output/library-before-390.webp) | ![The same page led by the headline 1 book overdue, 1 due tomorrow, with one filled Renew all button, at 390](output/library-after-390.webp) |
+| ![Launch page for the Lull radio in a bold sans, with a black pill button, at 390](output/radio-before-390.webp) | ![The same radio in a quiet serif layout, with small mono labels and one orange Pre-order button, at 390](output/radio-after-390.webp) |
+
+</details>
+
+Review mode, on the library's *before* page, unedited:
+
+> **Summary:** Text is readable, buttons are large and the loans are listed by due date. The biggest risk is that "Renewed" is shown although nothing is saved. On a phone, the header and menu take a quarter of the first screen, and after "Renew all" the one book still to be returned is easy to miss.
+>
+> 1. **[S1] The page says a book is renewed, but nothing is saved** (§8, states)
+> 2. **[S1] The keyboard focus ring is too faint** (§8)
+> 3. **[S2] Header and menu push the loans down on a phone** (C10, C11)
 
 ## Disclaimer
 
