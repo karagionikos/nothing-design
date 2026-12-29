@@ -51,9 +51,9 @@ Four adaptations at different dial levels, each following the workflow in SKILL.
 
 **Composition.**
 
-- Focal point: the page title at 32px; each section heading at 20px†, the only other heading size.
+- Focal point: the page title at 32px, the only text above 16px.
 - Grid: on ≥1024px every row puts its label and help text in columns 1–4 and the control in 5–10; columns 11–12 stay empty so lines stay short (C3).
-- Labels: section names as 12px mono uppercase above each group (`NOTIFICATIONS`); help text in 14px grey under the label.
+- Labels: section headings as 12px mono uppercase above each group (`NOTIFICATIONS`); help text in 14px grey under the label.
 - Grouping: 48px† between sections, 16px between rows, no cards at all: the tone of the page and the spacing do the grouping.
 - Signal: indigo only on "Save changes", which appears in a bottom action bar once a field changes. The destructive action is an ink-outlined button with a confirmation dialog, not a red block.
 - States: every field has focus (two-tone ring), error (message under the field with `aria-describedby`), disabled, and saving (`aria-busy` on the bar's button).
@@ -67,22 +67,22 @@ Four adaptations at different dial levels, each following the workflow in SKILL.
 
 **Principles kept:** all twelve composition rules, dark product page (§4), the naming face, annotation indices. **Left out:** Nothing's fonts and wordmark, yellow plus red together, the dot-grid overlay at full strength.
 
-**Map the signatures.** Display → Instrument Serif (OFL). Naming face → Doto (OFL) for the product name and the footer links only. Signal → one colour chosen for Halcyon, a warm orange #FF5B1F†, used for the "Pre-order" button and the live "In stock" dot. Indices → "( 01 )" in the mono face, not the dot face, to keep the dot face rare.
+**Map the signatures.** Display → Instrument Serif (OFL). Naming face → Doto (OFL) for the product name only. Signal → one colour chosen for Halcyon, a warm orange #FF5B1F†, used for the "Pre-order" button and the live "In stock" dot. Indices → "( 01 )" in the mono face, not the dot face, to keep the dot face rare.
 
-**Sequence** (alternate density and tone, as the home page does):
+**Sequence** (a dark page: #181818 and black bands alternate, as on the site's product pages):
 
-1. Hero, dark, full viewport: the speaker centred on #040404, product name in Doto at 60px, a one-line serif claim at 48px, "Pre-order" as the one signal button.
-2. Light band: three-up feature tiles on #EDEDED, 24px serif titles, 14px grey body.
+1. Hero, full viewport: the speaker centred on black, the product name in Doto at 20px above a one-line serif claim at 48px, "Pre-order" as the one signal button.
+2. Three-up feature tiles, #2E2E2E on #181818: 24px serif titles, 14px grey body.
 3. Full-bleed scene with the headline bottom-left over the 60% → 0 scrim.
-4. Colourways side by side on the page tone, labels in mono.
+4. Colourways side by side on a black band, labels in mono.
 5. Specs: an accordion of mono labels, two-column key–value rows.
 6. Sticky buy bar from the moment the hero button scrolls away; on mobile, a full-width "£129 · Pre-order" button.
 
-**Checks that matter here:** the orange button must clear 3:1 against black (#FF5B1F† on #040404 is 6.61:1) and its text 4.5:1 (black on it, 6.61:1); Doto at 60px is decorative, so the product name also exists as real text in the `<h1>`.
+**Checks that matter here:** the orange button must clear 3:1 against its surface (#FF5B1F† is 6.77:1 on black, 5.72:1 on #181818) and its text 4.5:1 (#040404 on it, 6.61:1); the claim stays the focal point, at more than twice the size of the name.
 
 ## 4. Developer documentation, Create, medium dial
 
-**Brief.** Docs for an API product. Brand: black and white with lime #B6F23D. Long reading, code samples, a sidebar.
+**Brief.** Docs for an API product. Brand: new, with nothing decided but a lime, #B6F23D. Long reading, code samples, a sidebar.
 
 **Principles kept:** C3 measure (critical for docs), C5, C6, C9, C10. **Medium-dial device:** parenthesised section indices in mono, "( 2.3 )", beside each heading in the left margin.
 
@@ -90,7 +90,7 @@ Four adaptations at different dial levels, each following the workflow in SKILL.
 
 - Grid: sidebar in columns 1–3, article in 4–9 capped at 36rem, an on-page table of contents in 10–12.
 - Type: 32px serif title, 16px/1.5† body (docs need more leading than the site's 1.3), 14px mono for code and labels.
-- Signal: lime only as the current item in the sidebar and table of contents, drawn as a 4px bar beside ink text, because lime text on white fails contrast (1.33:1).
+- Signal: lime only as the current item in the sidebar and table of contents, as a fill under ink text (15.38:1) with a 2px ink underline, because lime on white is 1.33:1 and can't show a state by itself.
 - Chrome: the top bar hides on scroll down and returns on focus; the sidebar is sticky, not floating.
 - Code blocks: `--tile` background, no border, 8px radius, a mono label above each (`REQUEST · CURL`).
 
@@ -98,9 +98,9 @@ Four adaptations at different dial levels, each following the workflow in SKILL.
 
 | Decision | Low | Medium | High |
 | --- | --- | --- | --- |
-| Typefaces | Client's, in the three roles | Client's, plus one naming device | Licensed display serif, mono, dot-matrix for names |
+| Typefaces | Client's, in the three roles | Client's, or licensed ones where it has none | Licensed display serif, mono, dot-matrix for names |
 | Signal | Client brand colour, one per view | Same | One chosen colour; never yellow and red together |
 | Dark | None, or a dark mode toggle | One dark band | Dark product pages |
 | Texture | None | None | Optional faint dot grid behind imagery, never behind text |
-| Indices and labels | Mono labels | Parenthesised indices | Indices in the naming face |
+| Indices and labels | Mono labels | Parenthesised indices | Indices in the mono or naming face |
 | Swap test | Must read as the client | Must read as the client | May evoke the genre, must not read as Nothing |
