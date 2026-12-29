@@ -29,20 +29,31 @@ The `skills` CLI requires Node.js 22.20 or later.
 /plugin install nothing-design --marketplace karagionikos/nothing-design
 ```
 
+This form needs Claude Code 2.1.275 or later. Pick one route: the plugin and a copied skill don't replace each other, so with both installed the skill loads twice.
+
 ### Manual install
 
 Copy `skills/nothing-design/` into `~/.claude/skills/` (personal) or `.claude/skills/` in a project. For other agents, see the [CLI's agent table](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) for their skill directories.
 
 ### Update and remove
 
+| Installed with | Update | Remove |
+| --- | --- | --- |
+| `skills` CLI | `npx skills update` | `npx skills remove nothing-design` |
+| Plugin | `claude plugin update nothing-design@nothing-design` | `claude plugin uninstall nothing-design@nothing-design` |
+| Copy | Copy the folder again | Delete the folder |
+
+### If you already have a skill with this name
+
+Other repositories publish skills called `nothing-design`, and two skills with one name overwrite each other in the same folder. Install this one under another name:
+
 ```bash
-npx skills update
-npx skills remove nothing-design
+npx skills@latest add karagionikos/nothing-design --skill nothing-design --rename <new-name>
 ```
 
 ## Use
 
-The skill activates when you ask for a Nothing-inspired interface, review a UI against that sensibility, or name the look ("Nothing-style", "dot-matrix type", "monochrome with one accent"). In Claude Code you can also call it directly with `/nothing-design`. It does not fire on ordinary UI work; invoke it by name when you want its composition rules on another project.
+The skill activates when you ask for a Nothing-inspired interface, review a UI against that sensibility, or name the look ("Nothing-style", "dot-matrix type", "monochrome with one accent"). In Claude Code you can also call it directly: `/nothing-design` after a CLI or manual install, `/nothing-design:nothing-design` after a plugin install. It does not fire on ordinary UI work; invoke it by name when you want its composition rules on another project.
 
 Example prompts:
 
@@ -68,12 +79,12 @@ Example prompts:
 - **Group by tone and space, not by lines.** A 3% tonal step, an 8px radius, no shadows.
 - **A fluid grid with thin gutters.** Twelve columns edge to edge, reading width capped by spans.
 - **Recompose for the thumb.** On mobile the primary action moves to the bottom and carries its key value.
-- **Motion answers the user.** Nothing animates on load or scroll; everything stops under reduced motion.
+- **Motion answers the user.** Content never animates on load or as it scrolls into view, and loops stop under reduced motion.
 - **Accessibility outranks fidelity.** Where the site falls short, the skill teaches the accessible version.
 
 ## Research
 
-Every rule traces to [RESEARCH.md](RESEARCH.md): an evidence log of 70 findings from nothing.tech, captured on 27 November 2026 at 390, 768, 1440 and 1920 px, with a rule-to-evidence map and a list of what was deliberately not adopted. The research file stays in the repository and is not installed with the skill.
+Every rule traces to [RESEARCH.md](RESEARCH.md): an evidence log of 80 findings from nothing.tech at 390, 768, 1440 and 1920 px, captured on 27 November 2026 and checked again on 29 December 2026. It also holds a rule-to-evidence map, the test results, and a list of what was deliberately not adopted. The research file stays in the repository and is not installed with the skill.
 
 ## Disclaimer
 
