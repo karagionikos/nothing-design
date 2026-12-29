@@ -17,6 +17,19 @@ Evidence behind every rule in `skills/nothing-design/`. This file sits outside t
 | Screenshots | `.research/` (git-ignored). File names are `NN-page-viewport-subject`. |
 | Third-party analyses | None consulted. Every finding below comes from the live site. |
 
+### Second session
+
+| Item | Value |
+| --- | --- |
+| Date | 29 December 2026, one session |
+| Purpose | Re-check every row below, close the November limitations, sample what is new. Results in [Re-check, December 2026](#re-check-december-2026). |
+| Regional store | United Kingdom store again (GBP); the Greek store was offered and declined. |
+| Promotional layer live | Free-delivery and student-discount ticker, "Save" tags on new products. Excluded. |
+| Consent and transactions | Non-essential cookies declined. One item added to the cart, nothing else. |
+| Pages | The 14 November pages, plus the new "Work" destination (Ear (note)) and Headphone (a). 1440×900 and 390×844 for all; the home page also at 768, 1024, 1280 and 1920. |
+| Tools | Headless Microsoft Edge driven by `playwright-core` for screenshots, computed styles, keyboard, reduced motion and the accessibility tree; `curl` for the CSS; the Wayback Machine for the November CSS bundle and one November page. No screen reader. |
+| Third-party skills | Read as leads only, after the site was measured; see [Gaps considered](#gaps-considered). Nothing copied. |
+
 **Labels.** *Observed*: seen on screen. *Measured*: read from computed styles, CSS or the DOM. *Inferred*: my interpretation. Methods: `SS` screenshot, `DOM` computed style or DOM read, `CSS` stylesheet text, `KB` keyboard, `EMU` headless emulation, `CALC` computed from measured values.
 
 ## Differences from the brief
@@ -104,6 +117,184 @@ Black Friday and student-discount layers (announcement ticker, sale badges, stri
 | E69 | Under reduced motion, hover zoom stops (E54) and overflow labels wrap (E56): the site removes decorative motion rather than replacing it. | Measured; pattern Inferred | `/` · 1440 · 2026-11-27 · EMU, CSS |
 | E70 | Images carry an `lqip` class and appear as blurred low-resolution placeholders until loaded; no skeleton shimmer was seen. | Measured (class), Observed (blur) | `/`, `/headphone-1-pro-nyc-launch-event`, `/nothing-os` · 1440 · 2026-11-27 · DOM, SS (`33-…`, `30-…`) |
 
+## Re-check, December 2026
+
+Second session, 29 December 2026. *Holds*: same value. *Changed*: new value given. *Gone*: no longer on the site. *Not checked*: reason given. Every row is dated 2026-12-29; the label follows the original row unless stated. CSS rows compare the November bundle (`CgHGY3iP.css`, archived by the Wayback Machine on 2026-11-27 at 21:22 UTC) with today's three bundles: of 1,859 November rules, 1,831 are unchanged, 28 are gone and 181 are new, mostly page-level utilities and an unused shop template.
+
+| ID | Status | Value now | URL · viewport · date · method |
+| --- | --- | --- | --- |
+| E01 | Holds | Same seven families; Geist and Geist Mono are now split into unicode-range subsets. | CSS bundles · n/a · 2026-12-29 · CSS |
+| E02 | Holds | 48px/1.0 from 768px, 32px at 390px. Section h2 stays at 40px up to 1024px and reaches 48px at 1280px. | `/` · 390, 768, 1024, 1280, 1440, 1920 · 2026-12-29 · DOM |
+| E03 | Holds | Every type utility is unchanged except the legacy `type-callout-cs`, which is gone. | CSS bundles · n/a · 2026-12-29 · CSS |
+| E04 | Changed | Nav links are 13px below 1400px and 14px from 1400px. Buttons and links are still 12px, dense labels 11px, tracking normal. | `/`, CSS bundles · 1440 · 2026-12-29 · DOM, CSS |
+| E05 | Holds | 16px/1.3 #595A5A on light; 16px #D8D9D9 and 14px #9B9D9D on dark. | `/`, `/products/headphone-1-pro`, `/nothing-os` · 1440 · 2026-12-29 · DOM |
+| E06 | Changed | Collection title 40px, product names 16–20px, "404" 40px, mobile menu 30px and date labels 20px hold. The 40px dot-matrix footer links are gone (E32). | `/`, `/collections/audio`, 404, menu · 1440, 390 · 2026-12-29 · DOM |
+| E07 | Changed | Still two generations. The footer moved to Geist Mono; Lettera Mono remains on the phone buy card, the 404 button and two About labels. | `/products/phone-4a-pro`, 404, `/about` · 1440 · 2026-12-29 · DOM |
+| E08 | Holds | `normal` on every measured text style on 15 pages. | all sampled pages · 1440 · 2026-12-29 · DOM |
+| E09 | Holds | 576px at 1440 and at 1920; lead and pull quotes 32px. | `/headphone-1-pro-nyc-launch-event` · 1440, 1920 · 2026-12-29 · DOM |
+| E10 | Holds | "( 1 )" at 16px in the dot-matrix face. | `/about`, `/nothing-os` · 1440 · 2026-12-29 · DOM, SS |
+| E11 | Changed | On the home page the 20px dot-matrix label now starts in column 2, its headline in column 6. On the editorial page the date is 16px Geist, centred under the headline. | `/`, `/headphone-1-pro-nyc-launch-event` · 1440 · 2026-12-29 · DOM, SS |
+| E12 | Holds | All 16 greyscale and accent tokens are identical. | CSS bundles · n/a · 2026-12-29 · CSS |
+| E13 | Changed | Flagship audio, Nothing OS and editorial pages all sit on #181818, with full-width #000000 bands inside. The November value was a misreading: an archived copy of 26 November already has `dark:bg-greyscale-dm-light` (#181818) on `body` and `main`. | `/products/headphone-1-pro`, `/products/ear-note`, `/nothing-os`, editorial · 1440 · 2026-12-29 · DOM; archive HTML |
+| E14 | Holds | Checkout fill, selected tab, selected thumbnail, focus outline and About dots, plus "Sign up", "Download" and "Explore all audio" buttons. | cart, `/products/headphone-1-pro`, `/`, `/nothing-os` · 1440 · 2026-12-29 · DOM |
+| E15 | Changed | The pulsing square holds (20px). Every store page now also has a static 10px red square in the footer. | `/about`, footer · 1440 · 2026-12-29 · DOM |
+| E16 | Changed | Blue also fills a "New" tag on a collection tile. | `/pages/support-centre`, `/collections/audio` · 1440 · 2026-12-29 · DOM |
+| E17 | Holds | Greyscale interface, saturated products. | `/collections/cmf`, `/products/cmf-speaker-m` · 1440, 390 · 2026-12-29 · SS |
+| E18 | Holds | Ratios recomputed from unchanged tokens. On #181818: yellow 11.35:1, #D8D9D9 12.55:1, #9B9D9D 6.51:1. | n/a · n/a · 2026-12-29 · CALC |
+| E19 | Holds | 6 and 12 columns, 8px gap and padding, no wrapper (1920px wide at 1920). | `/` · 390 to 1920 · 2026-12-29 · DOM |
+| E20 | Changed | The same eight, plus 1400px (nav type and gaps). | CSS bundles · n/a · 2026-12-29 · CSS |
+| E21 | Holds | 96px and 144px between sections; 40, 64 and 96px row gaps. The first gap after the hero is 50px (390) and 100px (768 up). | `/` · 390 to 1920 · 2026-12-29 · DOM |
+| E22 | Holds | Nav 6 columns, category row 10, gallery 5@1, 5@8, 3@7. | `/` · 1440 · 2026-12-29 · DOM, SS |
+| E23 | Holds | 900 of 900px and 693 of 844px. | `/` · 1440, 390 · 2026-12-29 · DOM |
+| E24 | Holds | Full, 8 columns, 6 columns, 720px cap; inline links from 1280px. | `/` · 390 to 1920 · 2026-12-29 · DOM |
+| E25 | Holds | 48px at 1920. | `/` · 1920 · 2026-12-29 · DOM |
+| E26 | Not checked | The 12-column, 16px grid is still there at 390; the background of the inner wrapper was not read. No rule cites this row. | `/about` · 390 · 2026-12-29 · DOM |
+| E27 | Changed | Full-bleed hero → light category row → full-bleed product → text strip → asymmetric gallery → full-bleed story → two-up cards → full-bleed story → text strip → grey value-props band → dark newsletter card → light footer. The dark CTA band is gone; density and tone still alternate every one or two sections. | `/` · 1440 · 2026-12-29 · DOM, SS |
+| E28 | Holds | #EDEDED, 8px, no border or shadow, stretched `::after` link. | `/collections/audio` · 1440 · 2026-12-29 · DOM |
+| E29 | Holds | `blur(45px)`; white 80%, #595A5A 5%, #3C3C3C 60%. | `/`, `/products/phone-4a-pro`, cart · 1440 · 2026-12-29 · DOM |
+| E30 | Changed | 4, 6 and 8px hold. Full pills now also appear on store pages, for small status tags ("New", "Save"). | `/collections/audio`, `/products/ear-note` · 1440 · 2026-12-29 · DOM |
+| E31 | Holds | No elevation shadow on 15 pages; the only `box-shadow` values are 1px rings on swatches and the billing toggle. | all sampled pages · 1440 · 2026-12-29 · DOM |
+| E32 | Changed | Redesigned: four columns of 14px Geist links, sentence case, under 12px mono uppercase heads, on light grey. No dot-matrix, no tiles. | footer · 1440, 390 · 2026-12-29 · DOM, SS |
+| E33 | Changed | 60% over 50% at 1440 holds. At 390 it is 75% black over 75% of the height. The November stylesheet already had this value, so the first study missed it. | `/` · 1440, 390 · 2026-12-29 · DOM, CSS |
+| E34 | Holds | Cutouts on flat grey or black. Some feature tiles on new pages use a dark blue-grey gradient behind the object. | `/collections/audio`, `/products/ear-note` · 1440 · 2026-12-29 · SS |
+| E35 | Holds | Cutouts on the page tone, full-bleed scenes, staggered editorial images. | `/products/phone-4a-pro`, editorial, `/about` · 1440, 390 · 2026-12-29 · SS |
+| E36 | Changed | One product at every width now, but still a separate file and crop per breakpoint (three sources at 1440, 768 and 390). | `/` · 1440, 768, 390 · 2026-12-29 · DOM, SS |
+| E37 | Holds | Fixed layer, opacity 0.3, `difference`, `pointer-events: none`, pitch (viewport − 64px) / 12. | `/` · 390 to 1920 · 2026-12-29 · DOM, SS |
+| E38 | Holds | "+" marks and a stack of squares with the active one red. | `/about` · 1440, 390 · 2026-12-29 · SS |
+| E39 | Holds | Same bar; slides up 91px in 0.476s and returns on scroll up. Tab moves focus to its links while it is hidden, and it stays hidden. | `/` · 1440 · 2026-12-29 · DOM, KB |
+| E40 | Holds | Siblings at 60%, 150ms; now also seen on screen. | `/` · 1440 · 2026-12-29 · DOM, SS |
+| E41 | Holds | The rule is unchanged in the stylesheet. | CSS bundles · n/a · 2026-12-29 · CSS |
+| E42 | Holds | 39–40px and 48px tall; 4px and 6px radius; 200ms. | `/`, `/products/phone-4a-pro` · 1440 · 2026-12-29 · DOM |
+| E43 | Holds | 48px tall, two per row; one full-width when there is one choice. | `/products/phone-4a-pro`, `/products/headphone-a` · 1440, 390 · 2026-12-29 · DOM, SS |
+| E44 | Holds | Same bar and mobile card. It is on screen from the first viewport, not after a scroll. | `/products/headphone-1-pro`, `/products/ear-note` · 1440, 390 · 2026-12-29 · SS |
+| E45 | Holds | 16px mono label, chevron right, 52px rows; a heading wraps a button with `aria-expanded` and `aria-controls`. | `/products/headphone-1-pro` · 1440 · 2026-12-29 · DOM |
+| E46 | Holds | 708px, white 80%, 4px, scrim #3C3C3C at 54%; no dialog role, focus stays on the trigger. Escape does close it. | `/products/cmf-speaker-m` · 1440 · 2026-12-29 · DOM, KB |
+| E47 | Changed | Steppers 23.2×24.5px and icon buttons 32×32px hold. Menu items are still 21px tall, on a 45px pitch (was about 27px). | cart, `/` · 1440, 390 · 2026-12-29 · DOM |
+| E48 | Holds | One 24px serif sentence, one black button, a row of mono links. | `/cart` · 1440 · 2026-12-29 · DOM |
+| E49 | Holds | 40px "404", white card, 24px serif heading, one sentence, full-width button. Same at 390. | 404 · 1440, 390 · 2026-12-29 · DOM, SS |
+| E50 | Holds | 30px dot-matrix items on a frosted panel; `aria-expanded` toggles. | `/` · 390 · 2026-12-29 · DOM, SS |
+| E51 | Holds | Link row with the current one underlined; dropdown plus "Filter & sort" at 390. | `/collections/audio` · 1440, 390 · 2026-12-29 · SS |
+| E52 | Holds | Same explore field and 576px buy card, now also on a second product page. | `/products/phone-4a-pro`, `/products/headphone-a` · 1440 · 2026-12-29 · DOM, SS |
+| E53 | Holds | Same durations and curves. | CSS bundles · n/a · 2026-12-29 · CSS |
+| E54 | Changed | Category images scale to **1.02**, not 1.05, over the same 500ms at 1024px and up. `scale-105` is gone from the stylesheet. | `/`, CSS bundles · 1440 · 2026-12-29 · DOM, CSS |
+| E55 | Changed | No CSS or script animation runs on load or as sections arrive, as before. Film does: background videos autoplay when they enter the viewport (E73). | 15 pages · 1440 · 2026-12-29 · EMU |
+| E56 | Holds | Same keyframes and the same `white-space: normal` under `reduce`. | CSS bundles · n/a · 2026-12-29 · CSS |
+| E57 | Changed | The red square still pulses under `reduce`. The promo ticker now stops. | `/about`, `/` · 1440 · 2026-12-29 · EMU |
+| E58 | Holds | `html.lenis` on every store page. | `/` · 1440 · 2026-12-29 · DOM |
+| E59 | Holds | 2px #FFC700, 2px offset, 1.56:1 on the white bar. | `/` · 1440 · 2026-12-29 · KB, DOM |
+| E60 | Holds | "Work smarter", "Make it yours."; parenthesised model names. | `/`, `/collections/audio` · 1440 · 2026-12-29 · SS |
+| E61 | Holds | Same sentence-plus-action pattern. | `/cart`, 404 · 1440 · 2026-12-29 · DOM |
+| E62 | Holds | Horizontal line item; "£99 · Checkout" at 374×40px. | `/cart` · 390 · 2026-12-29 · DOM, SS |
+| E63 | Holds | `x mandatory` snap rows bleeding to the screen edge, on two sections. | `/` · 390 · 2026-12-29 · DOM |
+| E64 | Holds | Centred at 1440, left at 390. | `/collections/audio` · 1440, 390 · 2026-12-29 · SS |
+| E65 | Changed | The page now opens on a gallery hero, then alternates 48px sections, tabbed features and black bands. Three-up rows of equals persist on Nothing OS (feature cards) and Ear (note) (plans). | `/products/headphone-1-pro`, `/nothing-os`, `/products/ear-note` · 1440 · 2026-12-29 · SS |
+| E66 | Holds | One headline and one action per marketing viewport; 14px rows in specs and cart. | `/`, `/cart`, `/products/headphone-1-pro` · 1440 · 2026-12-29 · SS, DOM |
+| E67 | Holds | Same three voices and yellow primary buttons. | https://playground.nothing.tech/ · 1440 · 2026-12-29 · SS, DOM |
+| E68 | Holds | Same hero pattern. | `/community` · 1440, 390 · 2026-12-29 · SS |
+| E69 | Holds | The site removes decorative motion under `reduce`; most films pause too (E73). | 15 pages · 1440 · 2026-12-29 · EMU |
+| E70 | Holds | `lqip` on 13 home images; no shimmer. | `/` · 1440 · 2026-12-29 · DOM |
+
+### New findings
+
+| ID | Finding | Label | URL · viewport · date · method |
+| --- | --- | --- | --- |
+| E71 | Dark pages use two panel tints on #181818: #F4F4F4 at 10% (media tiles) and #3C3C3C at 60% (cards). Both land on #2E2E2E. Radius 8px, no border. | Measured | `/products/ear-note`, `/products/headphone-1-pro`, `/nothing-os` · 1440 · 2026-12-29 · DOM, CALC |
+| E72 | "Work" in the navigation is not a section page: it opens the Ear (note) product page. | Measured | `/` → `/products/ear-note` · 1440 · 2026-12-29 · DOM |
+| E73 | Background films autoplay as they enter the viewport on nine pages. No pause control was found, except a play button on `/nothing-os`. Under `reduce` they pause on six of the nine and keep playing on `/products/phone-4a-pro`, `/products/headphone-a` and `/about`. | Measured | 15 pages · 1440 · 2026-12-29 · EMU |
+| E74 | Act titles on Ear (note) type themselves out as they enter the viewport. They are film, not text: the player has no accessible name and the words are not in the page. | Observed, Measured | `/products/ear-note` · 1440, 390 · 2026-12-29 · SS, DOM |
+| E75 | A segmented control switches monthly and annual prices: `radiogroup` with a label, arrow keys work, #3C3C3C at 60%, 4px radius, 2px inset, white thumb with 2px radius, 12px mono, options 28px tall. It is the only one found. | Measured | `/products/ear-note` · 1440, 390 · 2026-12-29 · DOM, KB |
+| E76 | Three plan cards share one row as equals, 8px apart, with no plan highlighted; at 390 they become a snap row. | Observed, Measured | `/products/ear-note` · 1440, 390 · 2026-12-29 · SS, DOM |
+| E77 | No data table, chart or switch appears on any of the 15 store pages. Specs and plan features are lists and key–value rows. | Measured | 15 pages · 1440 · 2026-12-29 · DOM |
+| E78 | The newsletter form: 448×48px field, #3C3C3C at 60%, radius 4px, no border, a placeholder but no label; an 18px checkbox. | Measured | `/` · 1440 · 2026-12-29 · DOM |
+| E79 | Accessibility tree: no skip link and no live region on ten pages; three `h1` elements on both long audio product pages; product films have no name; after "Add to bag" the next Tab goes to the site logo, not into the open cart panel. | Measured | ten pages · 1440 · 2026-12-29 · DOM, KB (accessibility tree) |
+| E80 | Support Centre and 404 at 390: the 404 keeps its card and full-width button; the Support Centre stacks outlined pills in 18px Lettera Mono, unlike the rest of the site. | Observed | 404, `/pages/support-centre` · 390 · 2026-12-29 · SS |
+
+### New pages through the ten lenses
+
+Home and Ear (note), which is both the "Work" page and its product page, at 1440×900 and 390×844.
+
+| Lens | Rule | Home | Ear (note) |
+| --- | --- | --- | --- |
+| Focal point | C1 | Confirms: one product film per hero | Confirms; three equal plans share focus (E76), the exception C1 already allows |
+| Grid and edges | C2 | Confirms (E19, E22) | Confirms: plan cards span 4 of 12 |
+| Scale contrast | C5 | Confirms: 48/24/16 | Confirms: 48/24/16, 32/20/16 at 390 |
+| Space and density | C8 | Confirms: 144 and 96px | Confirms: 144px between sections, 8px between cards |
+| Grouping | C4 | Confirms | Confirms: tonal cards (E71); only the toggle has an outline |
+| Sequence | Core Idea | Confirms (E27) | Confirms: #181818 and black alternate |
+| Signal | C7 | Bends: a yellow promo bar competes with one yellow button | Bends: yellow marks the discount, the buy button is white. Both are promotional, so C7 stays |
+| Type roles | C6 | Confirms | Confirms |
+| Framing | C12 | Confirms | Bends: some tiles hold a gradient, not a flat tone (E34) |
+| Recomposition | C11 | Confirms: snap rows, tighter crop | Confirms: plans become a snap row, the buy bar a card with the price in the button |
+
+No composition rule is broken on two pages. One sentence outside them is: §7's "Nothing animates on load or on scroll" (E39, E44, E73).
+
+### Gaps considered
+
+A gap counts only if a fresh agent got a brief wrong because the skill was silent, or a pattern recurs on two nothing.tech pages with no rule for it, and sharpening an existing line would not close it.
+
+| Need | Evidence | Verdict |
+| --- | --- | --- |
+| Colour in charts | A fresh agent with 1.0.0 put the brand colour on twelve chart bars and marked C7 as failed; the site has no charts (E77) | Rejected after testing. A clause in C7 was tried in two wordings; six of six blind judges preferred the 1.0.0 pages to the ones made with it (see [Tests](#tests)) |
+| Data tables | None on the site (E77); the 1.0.0 agent built a correct table that becomes stacked rows at 390 unaided | Rejected |
+| Segmented controls | One page only (E75); the 1.0.0 agent's filter was correct | Rejected |
+| Switches | None on the site, and no brief went wrong without one | Rejected |
+| Plan and pricing cards | One page (E76); C1's three-up exception and C11's snap rows cover it | Rejected |
+| `prefers-contrast: more` | Not in the site's CSS, and no brief failed on it | Rejected |
+| Background film | Nine pages (E73) | Already covered by COMPONENTS.md §10 |
+| Light and dark as equal modes, platform mappings, a longer component list (other Nothing-inspired skills) | The site chooses dark per page (E13); native output is out of scope; no brief failed for lack of them | Rejected |
+| Starting work instead of greeting | Agents load skills mid-task, and a greeting-only reply can end the turn; Emil Kowalski's skills changed this on 9 December 2026 | Accepted as a wording change |
+
+## Tests
+
+Run on 29 December 2026 with Claude Code 2.1.358 and `claude-sonnet-5-6` at medium effort. Every run was a fresh session in an empty project that held only the brief, its source files and one version of the skill. Raw runs stay in `.research/`, which is not published.
+
+### Briefs
+
+| Brief | Mode | Subject (all invented) |
+| --- | --- | --- |
+| Slipware Yard | Create | A booking page for a new ceramics studio with one colour and no typeface |
+| Brackmere Rail | Refine | A train operator's delay dashboard with its own typeface, logo and plum |
+| Larkwell Clinic | Review | An appointment form with ten faults planted, and listed, before any run |
+
+### Old against new
+
+*Checks* are eleven items of the quality checklist that a script can measure at 1440 and 390: type sizes, size ratio, shadows, accent use, contrast, sideways scroll, a primary action within thumb reach, target size, focus rings, loops, and values outside the tokens. *Blind* is what fresh judges chose when shown an old and a new page as A and B, without being told what either was. Each new page met two old ones, and the order was swapped between judges.
+
+| Version | Create: checks | Create: blind | Refine: checks | Refine: blind | Review |
+| --- | --- | --- | --- | --- | --- |
+| No skill | 8 of 11 | Not judged | Not run | Not run | Not run |
+| 1.0.0, two runs | 11, 11 | Baseline | 10, 10 | Baseline | 10 of 10 faults, 0 false |
+| First draft of 1.1.0 | 11 | 1 of 2 | 11 | **0 of 2** | 10 of 10 faults, 0 false |
+| Second draft | 11 | **0 of 4** | 9 | **0 of 4** | Not run again |
+| 1.1.0, two runs | 11, 11 | 2 of 4 | 10, 10 | 4 of 4 | Not run again |
+
+- **Refine is better than on 1.0.0; Create and Review are level.** One new Create page beat both old ones and the other lost to both.
+- **The page without the skill** used the studio's name in dot-matrix type, four sizes above 16px, two border styles and no reachable button on a phone. Its prompt named the skill, as the others did, but no skill was installed.
+- **The item Refine still misses** is accent use: agents draw a chart series in the brand colour, which C7 doesn't allow. The judges preferred the 1.0.0 pages that did this to the draft that passed all eleven checks, so the count is evidence, not a verdict.
+- **Both reviews** also questioned the line "Choose a clinician and a time" on a page with no choice of clinician. The answer key lists the copy as sound, but the remark is true, so it is not counted as false.
+
+### What changed because of the tests
+
+| Result | Change |
+| --- | --- |
+| Both early drafts told agents to keep chart series grey. The pages gave the hourly chart the best space and pushed the trains below the fold | The clause is gone. C1 now says where a dashboard's working list and charts belong |
+| A draft said the site shows its action bar from the first viewport. An agent then floated its only submit button over the form on desktop | The original line is back: the bar appears once the in-page action scrolls away |
+| Two judges disliked cut-off text showing under a floating bar on a phone | COMPONENTS.md §5 runs the bar to the screen's edges over rows of text |
+
+### Other tests
+
+| Test | Result |
+| --- | --- |
+| Format | `agentskills validate` and `claude plugin validate . --strict` pass; budgets hold; every pointer resolves |
+| Install | The `skills` CLI lists one skill and copies only its five files; the plugin installs into an empty home folder |
+| Swap | With an invented ferry company's name and logo on the refined dashboard, a fresh agent took it for that company's own. Asked which design languages it recalled, it named GOV.UK, Adobe and IBM Carbon, all as weak likenesses, and not Nothing |
+| Triggers | 10 of 10. The skill loaded for five prompts that name, review against or adapt the look, and stayed out of five others, including "Nothing shows up on this page", "The cart has nothing in it" and "Restyle this dashboard" |
+| Fresh eyes | Given only `SKILL.md`, an agent named the right file for three of four tasks and hesitated over EXAMPLES.md. After its pointer was reworded: four of four |
+
+### Limits
+
+Two runs per version is a small sample, and pages from the same skill differ from run to run. The judges are the same model that made the pages, and saw only the opening state in screenshots. The final Refine runs used a text that differs from the released one only by the action-bar line and two phrases in C1 and C4.
+
 ## Coverage
 
 Each coverage area and composition lens, with the pages that evidence it (at least two each).
@@ -146,31 +337,31 @@ Each coverage area and composition lens, with the pages that evidence it (at lea
 
 ## Rule-to-evidence map
 
-Each rule in `SKILL.md` and its strongest evidence. Values marked † in the skill are suggestions, not measurements.
+Each rule in `SKILL.md` and its strongest evidence. E71 and later come from the December re-check, which also gives the current value of every earlier row. Thresholds in the skill's *How* and *Check* lines, and values marked †, are design judgment.
 
 | Skill rule | Evidence |
 | --- | --- |
 | Through-line and Core Idea | E12, E17, E02–E06, E28, E29, E55 |
 | §1 Sensibility vs signature table | E01, E06, E10, E12, E14, E15, E37, E38, E60 |
-| C1 One focal point per viewport | E23, E33, E34, E49, E27 |
+| C1 One focal point per viewport | E23, E33, E34, E49, E27, E76; "the list people act on beside it and charts after" comes from a test, not the site (see [Tests](#tests)) |
 | C2 Fluid 12-column grid, thin gutters | E19, E22, E24 |
 | C3 Cap reading width with spans | E09, E22, E25 |
-| C4 Group by tone, not by line | E28, E29, E31, E32 |
-| C5 Steep, short type scale | E02, E03, E25 |
+| C4 Group by tone, not by line | E28, E29, E31, E71 |
+| C5 Steep, short type scale | E02, E03, E25; ≥ 2 in apps and docs: E48, E49 (the site's own task pages run 24–40px over 14–16px) |
 | C6 One job per typeface | E02, E04, E05, E06 |
 | C7 Spend the signal once per view | E14, E15, E17 |
 | C8 Space by purpose | E21, E66 |
 | C9 Annotate, don't decorate | E10, E11, E45 |
-| C10 Float chrome, keep content clear | E39, E44, E46, E59 |
-| C11 Recompose for the thumb | E44, E51, E62, E63, E64, E36 |
+| C10 Float chrome, keep content clear | E39, E44, E46, E59, E79 |
+| C11 Recompose for the thumb | E44, E51, E62, E63, E64, E36, E76 |
 | C12 Isolate imagery | E33, E34, E35 |
 | §3 Typography values and alternatives | E01–E08; font licences checked in google/fonts (`ofl/`) and vercel/geist-font |
-| §4 Colour and surfaces | E12, E13, E14, E18, E28–E31 |
+| §4 Colour and surfaces | E12, E13, E14, E18, E28–E31, E71 |
 | §5 Imagery and art direction | E33–E37 |
 | §6 Components and copy | E39–E52, E60, E61, E70; full set in COMPONENTS.md |
-| §7 Motion values | E39, E40, E41, E53–E58, E69 |
-| §8 Accessibility corrections | E18, E46, E47, E57, E59 |
-| §9 Tokens | E03, E12, E19, E21, E29, E30, E53 |
+| §7 Motion values | E39, E40, E41, E53–E58, E69, E73 |
+| §8 Accessibility corrections | E18, E46, E47, E57, E59, E73, E79; dark focus ring: CALC (indigo #4338CA is 2.59:1 on #040404, green #0B6E4F 2.84:1 on #181818) |
+| §9 Tokens | E03, E12, E19, E21, E29, E30, E53, E71 |
 | Anti-patterns | E31, E14, E55, E57, E59, E06 |
 | §1 dial for a new brand with no assets (Medium) | Design judgment added after dogfooding; no site evidence |
 | C1 "a three-up row of equals may share focus" | E65 (three-up feature cards on the audio page) |
@@ -189,7 +380,10 @@ Each rule in `SKILL.md` and its strongest evidence. Values marked † in the ski
 | #858787 (greyscale-700) for small text on light (E18) | 3.28:1, below 4.5:1. The skill stops body grey at #595A5A (6.29:1) and caps muted text at #6F7070. |
 | Cart panel without dialog semantics or focus management (E46) | Fails keyboard and screen-reader users. The skill specifies a modal dialog with focus moved in and returned. |
 | Sub-24px steppers and 21px menu items (E47) | Below or at the edge of the 24×24px target minimum. The skill sets 44px controls on touch. |
-| Pulsing indicator and promo ticker that ignore reduced motion (E57) | Both should stop under `reduce`. The skill gates every loop behind `prefers-reduced-motion: no-preference`. |
+| Pulsing indicator and promo ticker that ignore reduced motion (E57) | Both should stop under `reduce`. The skill gates every loop behind `prefers-reduced-motion: no-preference`. In December the ticker stops and the pulse still runs. |
+| Films that autoplay without a pause control, some even under `reduce`; titles that exist only inside film (E73, E74) | Moving content needs a way to stop it, and words need to be text. COMPONENTS.md §10 asks for both. |
+| Placeholder as the only label (E78) | The prompt disappears on typing. COMPONENTS.md §11 asks for a visible label. |
+| Yellow on discounts and the promo bar (new pages, ten lenses) | Promotional layer; it spends the signal the skill saves for actions and states. |
 | Underlines hidden until hover (E41) | Inline links would rely on colour or position alone. The skill keeps underlines on inline links and drops them only on standalone, clearly styled controls. |
 | Smooth-scroll hijacking (E58) | Replaces native scrolling for no compositional gain; native scroll is faster and respects user settings. |
 | Two mono faces at once (E07) | An inconsistency between component generations, not a decision. The skill uses one utility face. |
@@ -200,11 +394,21 @@ Each rule in `SKILL.md` and its strongest evidence. Values marked † in the ski
 
 ## Limitations
 
-- One session on one date; the site changes often, and a sale was live.
-- Served the UK store from a Greek IP; other regions may differ in copy and layout.
-- Screenshots were downscaled for capture (0.4–0.8 scale); measurements come from the DOM at full resolution.
-- `prefers-reduced-motion` was emulated in headless Edge on three pages (home, About, audio product), not on every page; the rest relies on the CSS rules in E54, E56.
-- Hover states were read from CSS and computed styles; a programmatic scroll hid the nav during the hover capture, so nav hover was not seen on screen.
-- Some lazy-loaded images were blank in captures (Nothing OS, editorial); layout and type were still measurable.
-- No screen-reader pass; accessibility findings come from the DOM, keyboard focus and contrast maths.
-- The 404 and Support Centre pages were not captured at 390px.
+November's list, closed or restated on 29 December 2026:
+
+| November limitation | Now |
+| --- | --- |
+| One session on one date, with a sale live | Two sessions a month apart. A lighter promotion was live in December. |
+| UK store from a Greek IP | Same in December; other regions may still differ. |
+| Downscaled screenshots | Closed: December captures are at full resolution, and measurements come from the DOM. |
+| Reduced motion on three pages only | Closed: emulated on 15 pages (E57, E69, E73). |
+| Nav hover not seen on screen | Closed: captured (E40). |
+| Blank lazy-loaded images on Nothing OS and editorial | Closed: they loaded and were captured. |
+| No screen-reader pass | Restated: ten pages were read through the accessibility tree (E79). No screen reader was run. |
+| 404 and Support Centre not captured at 390 | Closed (E80). |
+
+Still open:
+
+- Captures come from one browser engine (Chromium); Safari and Firefox were not checked.
+- The background of the About page's inner wrapper (E26) was not read again.
+- Buy-bar height, tile crops and other values marked *Observed* are read from screenshots.

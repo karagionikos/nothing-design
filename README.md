@@ -2,23 +2,21 @@
 
 [![skills.sh](https://skills.sh/b/karagionikos/nothing-design)](https://skills.sh/karagionikos/nothing-design)
 
-An agent skill that teaches AI coding agents the design judgment behind Nothing's website, nothing.tech: a quiet greyscale field, typefaces with one job each, and a single signal per view. It was built from a hands-on study of the live site on desktop and mobile, and it turns what makes the site distinctive into composition rules that work for any interface, from a launch page to a bank dashboard. It separates the sensibility, which transfers to any brand, from Nothing's own signatures, which stay Nothing's.
+Asked to build an invented pottery studio's booking page "using nothing-design", an agent that didn't have the skill set the studio's name in dot-matrix type: Nothing's signature, not the studio's. Borrow a look and you copy what belongs to someone else.
+
+Nothing Design is an agent skill built from 80 findings on nothing.tech. It separates the judgment, which travels to any brand, from the signatures, which stay Nothing's. A train operator can use it and still look like a train operator.
+
+Independent study, not affiliated with Nothing. [See the output](#output).
 
 ## Install
 
 ```bash
 npx skills@latest add karagionikos/nothing-design
-```
 
-```bash
 # Install for one agent only
 npx skills@latest add karagionikos/nothing-design -a claude-code
-
 # Install globally, for every project
 npx skills@latest add karagionikos/nothing-design -g
-
-# List the skills in this repository without installing
-npx skills@latest add karagionikos/nothing-design --list
 ```
 
 The `skills` CLI requires Node.js 22.20 or later.
@@ -29,20 +27,27 @@ The `skills` CLI requires Node.js 22.20 or later.
 /plugin install nothing-design --marketplace karagionikos/nothing-design
 ```
 
+This form needs Claude Code 2.1.275 or later. Pick one route: the plugin and a copied skill don't replace each other, so with both installed the skill loads twice.
+
 ### Manual install
 
 Copy `skills/nothing-design/` into `~/.claude/skills/` (personal) or `.claude/skills/` in a project. For other agents, see the [CLI's agent table](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) for their skill directories.
 
 ### Update and remove
 
-```bash
-npx skills update
-npx skills remove nothing-design
-```
+| Installed with | Update | Remove |
+| --- | --- | --- |
+| `skills` CLI | `npx skills update` | `npx skills remove nothing-design` |
+| Plugin | `claude plugin update nothing-design@nothing-design` | `claude plugin uninstall nothing-design@nothing-design` |
+| Copy | Copy the folder again | Delete the folder |
+
+### If you already have a skill with this name
+
+Other repositories publish skills called `nothing-design`, and two skills with one name overwrite each other in the same folder. To install this one under another name, add `--skill nothing-design --rename <new-name>` to the install command.
 
 ## Use
 
-The skill activates when you ask for a Nothing-inspired interface, review a UI against that sensibility, or name the look ("Nothing-style", "dot-matrix type", "monochrome with one accent"). In Claude Code you can also call it directly with `/nothing-design`. It does not fire on ordinary UI work; invoke it by name when you want its composition rules on another project.
+The skill activates when you ask for a Nothing-inspired interface, review a UI against that sensibility, or name the look ("Nothing-style", "dot-matrix type", "monochrome with one accent"). In Claude Code you can also call it directly: `/nothing-design` after a CLI or manual install, `/nothing-design:nothing-design` after a plugin install. It does not fire on ordinary UI work; invoke it by name when you want its composition rules on another project.
 
 Example prompts:
 
@@ -60,20 +65,61 @@ Example prompts:
 | `REVIEW.md` | In Review mode. Procedure, severity scale, rubric, evidence standards and output format. |
 | `EXAMPLES.md` | When adapting to another brand or UI type. Worked examples at low, medium and high dial. |
 
-## Principles at a glance
+## Status and research
 
-- **One focal point per viewport.** A product, a headline or one colour; everything else steps back.
-- **One job per typeface.** Display for what matters, a grey sans for reading, small uppercase mono for labels and controls.
-- **Greyscale chrome, colour from content.** The signal colour marks the primary action, the current state or a live status, and nothing else.
-- **Group by tone and space, not by lines.** A 3% tonal step, an 8px radius, no shadows.
-- **A fluid grid with thin gutters.** Twelve columns edge to edge, reading width capped by spans.
-- **Recompose for the thumb.** On mobile the primary action moves to the bottom and carries its key value.
-- **Motion answers the user.** Nothing animates on load or scroll; everything stops under reduced motion.
-- **Accessibility outranks fidelity.** Where the site falls short, the skill teaches the accessible version.
+Version 1.1.0. The evidence was last checked against nothing.tech on 29 December 2026: of the 70 original findings, 51 held, 18 had changed and one could not be checked. See the [changelog](CHANGELOG.md) for what that changed in the skill, and the [test results](RESEARCH.md#tests) for how it did against the version before.
 
-## Research
+To report a poor result or a change on nothing.tech, [open an issue](https://github.com/karagionikos/nothing-design/issues/new/choose). To help, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Every rule traces to [RESEARCH.md](RESEARCH.md): an evidence log of 70 findings from nothing.tech, captured on 27 November 2026 at 390, 768, 1440 and 1920 px, with a rule-to-evidence map and a list of what was deliberately not adopted. The research file stays in the repository and is not installed with the skill.
+Another public skill of this name generates interfaces in Nothing's look; this one adapts the approach to brands that keep their own, and also reviews existing pages.
+
+Every rule traces to [RESEARCH.md](RESEARCH.md): 70 findings captured on nothing.tech on 27 November 2026 at 390, 768, 1440 and 1920 px, checked again on 29 December 2026 with ten new ones. It also holds a rule-to-evidence map, the test results, and a list of what was deliberately not adopted. The research file stays in the repository and is not installed with the skill.
+
+## Output
+
+Every brand, person, book and product here is invented. Pages by Claude Code 2.1.358 with Claude Sonnet 5.6 and skill 1.1.0, 29 December 2026, shown as whole 1440×900 viewports. [Exact prompts and the full findings](output/README.md).
+
+### A train operator, refined at the low dial
+
+| Before: the page it was given | With the skill |
+| --- | --- |
+| ![Delay dashboard: four equal cards, a wide hourly chart, and the departures cut off below it, at 1440](output/railway-before-1440.webp) | ![The same dashboard led by 418 delay minutes, with all ten departures beside it, at 1440](output/railway-after-1440.webp) |
+
+Rules at work: C1, C4, C7, C11. Still not right: the chart draws all of today in plum, which C7 reserves for one action or state.
+
+### A library account, refined at the low dial
+
+| Before: the page it was given | With the skill |
+| --- | --- |
+| ![My loans page: a teal menu bar, six loans in a bordered table, and three bordered cards beside it, at 1440](output/library-before-1440.webp) | ![The same page led by the headline 1 book overdue, 1 due tomorrow, with one filled Renew all button, at 1440](output/library-after-1440.webp) |
+
+A brief the skill had never been tested on. Rules at work: C1, C4, C7, C11. Still not right: the header is off the column grid (C2), and the new headline is not in the library's copy.
+
+### A bedside radio, created at the high dial
+
+| Before: the same prompt, no skill | With the skill |
+| --- | --- |
+| ![Dark launch page for the Lull radio with the logo, name, headline and price all in dot-matrix type, at 1440](output/radio-before-1440.webp) | ![The same dark page with only the product name in dot-matrix, a serif headline and one orange Pre-order button, at 1440](output/radio-after-1440.webp) |
+
+The first prompt said "without copying it" and came out at the medium dial, so this is the first run of a second prompt that asks for the full look. Rules at work: C1, C6, C7, C11, §4. Still not right: the dot grid runs behind the headline, which the skill advises against.
+
+<details><summary>The same pages at 390×844</summary>
+
+| Before | With the skill |
+| --- | --- |
+| ![Delay dashboard on a phone: four cards, two by two, then the hourly chart, with the departures starting at the bottom edge](output/railway-before-390.webp) | ![The same dashboard on a phone: 418 delay minutes first, then the departures, over a fixed Post service alert button](output/railway-after-390.webp) |
+| ![My loans page on a phone: a two-row teal menu above the first three loans](output/library-before-390.webp) | ![The same page on a phone: a one-row menu, the headline 1 book overdue, 1 due tomorrow, four loans and a fixed Renew all button](output/library-after-390.webp) |
+| ![Dark launch page for the Lull radio with the logo, name, headline and price all in dot-matrix type, at 390](output/radio-before-390.webp) | ![The same dark page with only the product name in dot-matrix, a serif headline and one orange Pre-order button, at 390](output/radio-after-390.webp) |
+
+</details>
+
+From Review mode on the library's *before* page: the summary and the titles of the first three findings, unedited.
+
+> **Summary:** Text is readable, buttons are large and the loans are listed by due date. The biggest risk is that "Renewed" is shown although nothing is saved. On a phone, the header and menu take a quarter of the first screen, and after "Renew all" the one book still to be returned is easy to miss.
+>
+> 1. **[S1] The page says a book is renewed, but nothing is saved** (§8, states)
+> 2. **[S1] The keyboard focus ring is too faint** (§8)
+> 3. **[S2] Header and menu push the loans down on a phone** (C10, C11)
 
 ## Disclaimer
 

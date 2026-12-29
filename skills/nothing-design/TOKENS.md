@@ -1,6 +1,6 @@
 # Tokens
 
-The token layer beyond the core set in SKILL.md §9. Every value is marked **M** (measured on nothing.tech, November 2026) or **S** (suggested: derived, or needed for accessibility). Define these once as CSS custom properties, then map them to the project's system.
+The token layer beyond the core set in SKILL.md §9. Every value is marked **M** (measured on nothing.tech, November 2026, re-checked December 2026) or **S** (suggested: derived, or needed for accessibility). Define these once as CSS custom properties, then map them to the project's system.
 
 ## Contents
 
@@ -39,25 +39,26 @@ In client work, replace the primitives and keep the semantic names; components t
   --surface-raised: var(--white);      /* S: dialogs and the 404 card */
   --text-on-signal: var(--grey-black); /* M: black on the yellow checkout */
   --scrim: rgb(60 60 60 / 0.54);       /* M: cart scrim */
-  --media-scrim: linear-gradient(to top, rgb(4 4 4 / 0.6), transparent); /* M */
+  --media-scrim: linear-gradient(to top, rgb(4 4 4 / 0.6), transparent 50%); /* M; mobile: 0.75, 75% */
 }
 
 /* Dark pages: a page-level class, not a per-section toggle. M */
 .theme-dark {
-  --paper: var(--grey-black);
-  --tile: var(--grey-dm);
+  --paper: var(--grey-dm);   /* full-width bands inside the page are #000 */
+  --tile: #2e2e2e;           /* the site's two panel tints both land here */
   --rule: var(--grey-1000);
-  --text: var(--grey-200);   /* 14.5:1 on black */
-  --muted: var(--grey-600);  /* 7.5:1 on black */
+  --text: var(--grey-200);   /* 12.55:1 on paper */
+  --muted: var(--grey-600);  /* 6.51:1 on paper, 4.98:1 on tile */
   --ink: var(--white);
-  --surface-raised: var(--grey-dm);
+  --surface-raised: var(--tile);
+  --focus-color: var(--ink); --focus-halo: var(--paper); /* S: redeclare, or a dark band keeps the light ring */
   --scrim: rgb(4 4 4 / 0.5);
 }
 ```
 
 Contrast of the ramp on `--grey-100` (computed): 900 is 6.29:1, 800 is 4.52:1, 700 is 3.28:1, 600 is 2.48:1. On `--grey-150` tiles, 800 drops to 4.24:1, so small text on tiles uses 900 (S). Text stops at 800 on the page tone; 700 and lighter are for disabled states, rules and placeholders only (S).
 
-A dark band inside a light page sets `.theme-dark` on that section only; keep it to one per page (M: one dark CTA band and one dark product band on the home page, separated by light sections).
+A dark band inside a light page sets `.theme-dark` on that section only; keep it to one per page (M: the home page has one dark card, the newsletter).
 
 ## 3. Signal colours and client mapping
 
@@ -72,9 +73,9 @@ A dark band inside a light page sets `.theme-dark` on that section only; keep it
 | Signal job | On the site | Client mapping |
 | --- | --- | --- |
 | Primary action fill | yellow, black text (13.1:1) | brand colour; pick white or black text by measured contrast |
-| Selected state | yellow text or border on dark | brand colour if ≥ 3:1 on its surface, else ink with a 2px underline (S) |
+| Selected state | yellow text or border on dark | brand colour if ≥ 4.5:1 as text or 3:1 as a border, else ink with a 2px underline (S) |
 | Live status | pulsing red square, 16–24px | one status colour, used for live or recording only |
-| Focus ring | yellow 2px | see §8; brand colour only where it clears 3:1 |
+| Focus ring | yellow 2px | see §8; brand colour only where it clears 3:1 on that surface |
 
 If the client colour fails 3:1 on the page tone, use it as a fill under text of passing contrast, never as text, border or ring (S).
 
@@ -136,7 +137,7 @@ Self-host fonts with `font-display: swap` and set `size-adjust` on the fallback 
 }
 ```
 
-Breakpoints in the site's CSS (M): 400, 640, **768** (6 → 12 columns, section gap 96 → 144px), 914, **1024** (category row turns from a snap row into a grid; hover zoom begins), **1280** (inline nav links replace the menu button; nav capped at 45rem), 1536, 1792. Use these three as the ones that change composition; the rest tune spans.
+Breakpoints in the site's CSS (M): 400, 640, **768** (6 → 12 columns, section gap 96 → 144px), 914, **1024** (category row turns from a snap row into a grid; hover zoom begins), **1280** (inline nav links replace the menu button; nav capped at 45rem), 1400 (nav labels 13 → 14px), 1536, 1792. Use these three as the ones that change composition; the rest tune spans.
 
 Spans the site uses at 1440 (M): headers and nav `4 / span 6` (nav: full width below 768, `3 / span 8` from 768); category row `2 / span 10`; editorial gallery `1 / span 5`, `8 / span 5`, `7 / span 3`; collection tiles `span 4` (3 per row), `span 6` at 768, full width below.
 
@@ -145,7 +146,7 @@ Spans the site uses at 1440 (M): headers and nav `4 / span 6` (nav: full width b
 ```css
 :root {
   --radius-button-lg: 6px;  /* M: 48px buy-card buttons and selectors */
-  --radius-pill: 999px;     /* M: secondary properties only; avoid in core UI */
+  --radius-pill: 999px;     /* M: small status tags only ("New") */
 
   /* Frost: one blur, several tints. M */
   --blur: blur(45px);
@@ -171,7 +172,7 @@ No shadow tokens: the site has none (M). If a project needs elevation for a floa
   --dur-media: 500ms;  /* M: image hover zoom */
   --dur-chrome: 480ms; /* M: nav slide, measured 0.476s */
   --ease-snap: cubic-bezier(.74, 0, .19, .99); /* M: 220ms custom curve */
-  --dim: 0.6; --zoom: 1.05; /* M: sibling opacity on hover; image hover scale */
+  --dim: 0.6; --zoom: 1.02; /* M: sibling opacity on hover; image hover scale */
 }
 @media (prefers-reduced-motion: reduce) {
   :root { --dur-media: 0ms; --dur-chrome: 0ms; --zoom: 1; } /* M for zoom, S for chrome */
@@ -189,7 +190,6 @@ No shadow tokens: the site has none (M). If a project needs elevation for a floa
   --target-min: 24px;   /* S: WCAG 2.2 minimum */
   --target-touch: 44px; /* S */
 }
-.theme-dark { --focus-color: var(--signal); } /* M: yellow on black is 13.1:1 */
 
 :focus-visible {
   outline: var(--focus-width) solid var(--focus-color);

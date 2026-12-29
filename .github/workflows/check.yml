@@ -1,0 +1,82 @@
+name: Check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 1 * *" # monthly, to catch changes in the CLIs and the skill format
+
+permissions:
+  contents: read
+
+env:
+  DO_NOT_TRACK: "1"
+  LC_ALL: C.UTF-8
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Skill format
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet skills-ref
+          "$RUNNER_TEMP/venv/bin/agentskills" validate skills/nothing-design
+
+      - name: Budgets and pointers
+        run: |
+          cd skills/nothing-design
+          wc -l -m ./*.md
+          test "$(wc -l < SKILL.md)" -le 300
+          test "$(wc -m < SKILL.md)" -le 20000
+          test "$(find . -type f | wc -l)" -eq 5
+          for f in COMPONENTS EXAMPLES REVIEW TOKENS; do
+            test "$(wc -l < "$f.md")" -le 250
+            grep -q '^## Contents' "$f.md"
+            grep -q "]($f.md)" SKILL.md
+          done
+          grep -ohE '\]\([^)#:]+\.md' ./*.md | sed 's/^](//' | sort -u | while read -r f; do test -f "$f"; done
+
+      - name: One version number
+        run: |
+          plugin=$(node -p 'require("./.claude-plugin/plugin.json").version')
+          changelog=$(grep -m1 -oE '^## [0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md | cut -c4-)
+          readme=$(grep -m1 -oE 'Version [0-9]+\.[0-9]+\.[0-9]+' README.md | cut -c9-)
+          echo "plugin.json $plugin, CHANGELOG.md $changelog, README.md $readme"
+          test "$plugin" = "$changelog" && test "$plugin" = "$readme"
+
+      - name: No fonts or script files
+        run: |
+          ! git ls-files | grep -iE '\.(woff2?|ttf|otf|eot|js|cjs|mjs|ts|py|sh|ps1|bat|cmd)$'
+
+      - name: Install with the skills CLI
+        run: |
+          npx -y skills@latest add ./ --list | tee "$RUNNER_TEMP/list.txt"
+          grep -q 'Found 1 skill' "$RUNNER_TEMP/list.txt"
+          grep -q 'nothing-design' "$RUNNER_TEMP/list.txt"
+          project=$(mktemp -d)
+          (cd "$project" && npx -y skills@latest add "$GITHUB_WORKSPACE" --skill nothing-design -a claude-code -y --copy)
+          diff -r skills/nothing-design "$project/.claude/skills/nothing-design"
+
+      - name: Install as a Claude Code plugin
+        run: |
+          npm install --global --silent @anthropic-ai/claude-code
+          claude plugin validate . --strict
+          export HOME=$(mktemp -d)
+          claude plugin install nothing-design --marketplace "$GITHUB_WORKSPACE"
+          claude plugin list | grep -q 'nothing-design@nothing-design'
