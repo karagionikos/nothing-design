@@ -22,7 +22,7 @@ The *before* page was built by the same model without the skill, asked for "the 
 
 ## Bedside radio (Create, with and without the skill)
 
-> Build a launch page for the Lull, a bedside radio without a screen, by Haldrow, in the spirit of nothing.tech but without copying it. Haldrow is new: it has no typeface, no logo and no colours yet, so choose them; use only openly licensed fonts. There is no photography, so draw the radio yourself in SVG or CSS: a small square block with a round fabric speaker and one large dial. Plain HTML, CSS and JavaScript in this folder, starting at index.html.
+> Build a launch page for the Lull, a bedside radio without a screen, by Haldrow, and make it openly Nothing-style: the full look of nothing.tech, dark product page and dot-matrix naming included, with none of Nothing's own fonts, logo or names. Haldrow is new: it has no typeface, no logo and no colours yet, so choose them; use only openly licensed fonts. There is no photography, so draw the radio yourself in SVG or CSS: a small square block with a round fabric speaker and one large dial. Plain HTML, CSS and JavaScript in this folder, starting at index.html.
 >
 > Use exactly this copy:
 > - Claim: "The radio that goes to sleep first." Price £149. Ships 2 March 2027. Button: Pre-order.

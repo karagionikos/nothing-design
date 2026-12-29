@@ -101,13 +101,13 @@ Rules at work: C1, C4, C7, C11. Still not right: the chart draws all of today in
 
 A brief the skill had never been tested on. Rules at work: C1, C4, C7, C11. Still not right: the header is off the column grid (C2), and the new headline is not in the library's copy.
 
-### A bedside radio, created at the medium dial
+### A bedside radio, created at the high dial
 
 | Before: the same prompt, no skill | With the skill |
 | --- | --- |
-| ![Launch page for the Lull radio in a bold sans, with a black pill button, at 1440](output/radio-before-1440.webp) | ![The same radio in a quiet serif layout, with small mono labels and one orange Pre-order button, at 1440](output/radio-after-1440.webp) |
+| ![Dark launch page for the Lull radio with the logo, name, headline and price all in dot-matrix type, at 1440](output/radio-before-1440.webp) | ![The same dark page with only the product name in dot-matrix, a serif headline and one orange Pre-order button, at 1440](output/radio-after-1440.webp) |
 
-The brief asked for the spirit of nothing.tech without copying it. Rules at work: C5, C6, C7, C11, C12. Still not right: the hero leaves a hole between the claim and the price.
+The first prompt said "without copying it" and came out at the medium dial, so this is the first run of a second prompt that asks for the full look. Rules at work: C1, C6, C7, C11, §4. Still not right: the dot grid runs behind the headline, which the skill advises against.
 
 <details><summary>The same pages at 390×844</summary>
 
@@ -115,7 +115,7 @@ The brief asked for the spirit of nothing.tech without copying it. Rules at work
 | --- | --- |
 | ![Delay dashboard: four equal cards, a wide hourly chart, and the departures cut off below it, at 390](output/railway-before-390.webp) | ![The same dashboard led by 418 delay minutes, with all ten departures beside it, at 390](output/railway-after-390.webp) |
 | ![My loans page: a teal menu bar, six loans in a bordered table, and three bordered cards beside it, at 390](output/library-before-390.webp) | ![The same page led by the headline 1 book overdue, 1 due tomorrow, with one filled Renew all button, at 390](output/library-after-390.webp) |
-| ![Launch page for the Lull radio in a bold sans, with a black pill button, at 390](output/radio-before-390.webp) | ![The same radio in a quiet serif layout, with small mono labels and one orange Pre-order button, at 390](output/radio-after-390.webp) |
+| ![Dark launch page for the Lull radio with the logo, name, headline and price all in dot-matrix type, at 390](output/radio-before-390.webp) | ![The same dark page with only the product name in dot-matrix, a serif headline and one orange Pre-order button, at 390](output/radio-after-390.webp) |
 
 </details>
 
