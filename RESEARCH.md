@@ -234,7 +234,7 @@ A gap counts only if a fresh agent got a brief wrong because the skill was silen
 
 | Need | Evidence | Verdict |
 | --- | --- | --- |
-| Colour in charts | A fresh agent with 1.0.0 put the brand colour on twelve chart bars and marked C7 as failed; the site has no charts (E77) | Real failure, but one clause in C7 closes it. No new component |
+| Colour in charts | A fresh agent with 1.0.0 put the brand colour on twelve chart bars and marked C7 as failed; the site has no charts (E77) | Rejected after testing. A clause in C7 was tried in two wordings; six of six blind judges preferred the 1.0.0 pages to the ones made with it (see [Tests](#tests)) |
 | Data tables | None on the site (E77); the 1.0.0 agent built a correct table that becomes stacked rows at 390 unaided | Rejected |
 | Segmented controls | One page only (E75); the 1.0.0 agent's filter was correct | Rejected |
 | Switches | None on the site, and no brief went wrong without one | Rejected |
@@ -243,6 +243,57 @@ A gap counts only if a fresh agent got a brief wrong because the skill was silen
 | Background film | Nine pages (E73) | Already covered by COMPONENTS.md §10 |
 | Light and dark as equal modes, platform mappings, a longer component list (other Nothing-inspired skills) | The site chooses dark per page (E13); native output is out of scope; no brief failed for lack of them | Rejected |
 | Starting work instead of greeting | Agents load skills mid-task, and a greeting-only reply can end the turn; Emil Kowalski's skills changed this on 9 December 2026 | Accepted as a wording change |
+
+## Tests
+
+Run on 29 December 2026 with Claude Code 2.1.358 and `claude-sonnet-5-6` at medium effort. Every run was a fresh session in an empty project that held only the brief, its source files and one version of the skill. Raw runs stay in `.research/`, which is not published.
+
+### Briefs
+
+| Brief | Mode | Subject (all invented) |
+| --- | --- | --- |
+| Slipware Yard | Create | A booking page for a new ceramics studio with one colour and no typeface |
+| Brackmere Rail | Refine | A train operator's delay dashboard with its own typeface, logo and plum |
+| Larkwell Clinic | Review | An appointment form with ten faults planted, and listed, before any run |
+
+### Old against new
+
+*Checks* are eleven items of the quality checklist that a script can measure at 1440 and 390: type sizes, size ratio, shadows, accent use, contrast, sideways scroll, a primary action within thumb reach, target size, focus rings, loops, and values outside the tokens. *Blind* is what fresh judges chose when shown an old and a new page as A and B, without being told what either was. Each new page met two old ones, and the order was swapped between judges.
+
+| Version | Create: checks | Create: blind | Refine: checks | Refine: blind | Review |
+| --- | --- | --- | --- | --- | --- |
+| No skill | 8 of 11 | Not judged | Not run | Not run | Not run |
+| 1.0.0, two runs | 11, 11 | Baseline | 10, 10 | Baseline | 10 of 10 faults, 0 false |
+| First draft of 1.1.0 | 11 | 1 of 2 | 11 | **0 of 2** | 10 of 10 faults, 0 false |
+| Second draft | 11 | **0 of 4** | 9 | **0 of 4** | Not run again |
+| 1.1.0, two runs | 11, 11 | 2 of 4 | 10, 10 | 4 of 4 | Not run again |
+
+- **Refine is better than on 1.0.0; Create and Review are level.** One new Create page beat both old ones and the other lost to both.
+- **The page without the skill** used the studio's name in dot-matrix type, four sizes above 16px, two border styles and no reachable button on a phone. Its prompt named the skill, as the others did, but no skill was installed.
+- **The item Refine still misses** is accent use: agents draw a chart series in the brand colour, which C7 doesn't allow. The judges preferred the 1.0.0 pages that did this to the draft that passed all eleven checks, so the count is evidence, not a verdict.
+- **Both reviews** also questioned the line "Choose a clinician and a time" on a page with no choice of clinician. The answer key lists the copy as sound, but the remark is true, so it is not counted as false.
+
+### What changed because of the tests
+
+| Result | Change |
+| --- | --- |
+| Both early drafts told agents to keep chart series grey. The pages gave the hourly chart the best space and pushed the trains below the fold | The clause is gone. C1 now says where a dashboard's working list and charts belong |
+| A draft said the site shows its action bar from the first viewport. An agent then floated its only submit button over the form on desktop | The original line is back: the bar appears once the in-page action scrolls away |
+| Two judges disliked cut-off text showing under a floating bar on a phone | COMPONENTS.md §5 runs the bar to the screen's edges over rows of text |
+
+### Other tests
+
+| Test | Result |
+| --- | --- |
+| Format | `agentskills validate` and `claude plugin validate . --strict` pass; budgets hold; every pointer resolves |
+| Install | The `skills` CLI lists one skill and copies only its five files; the plugin installs into an empty home folder |
+| Swap | With another company's name and logo on the refined dashboard, a fresh agent took it for that company's own. Asked which design languages it recalled, it named GOV.UK, Adobe and IBM Carbon, all as weak likenesses, and not Nothing |
+| Triggers | 10 of 10. The skill loaded for five prompts that name, review against or adapt the look, and stayed out of five others, including "Nothing shows up on this page", "The cart has nothing in it" and "Restyle this dashboard" |
+| Fresh eyes | Given only `SKILL.md`, an agent named the right file for three of four tasks and hesitated over EXAMPLES.md. After its pointer was reworded: four of four |
+
+### Limits
+
+Two runs per version is a small sample, and pages from the same skill differ from run to run. The judges are the same model that made the pages, and saw only the opening state in screenshots. The final Refine runs used a text that differs from the released one only by the action-bar line and two phrases in C1 and C4.
 
 ## Coverage
 
@@ -292,13 +343,13 @@ Each rule in `SKILL.md` and its strongest evidence. E71 and later come from the 
 | --- | --- |
 | Through-line and Core Idea | E12, E17, E02–E06, E28, E29, E55 |
 | §1 Sensibility vs signature table | E01, E06, E10, E12, E14, E15, E37, E38, E60 |
-| C1 One focal point per viewport | E23, E33, E34, E49, E27, E76 |
+| C1 One focal point per viewport | E23, E33, E34, E49, E27, E76; "the list people act on beside it and charts after" comes from a test, not the site (see [Tests](#tests)) |
 | C2 Fluid 12-column grid, thin gutters | E19, E22, E24 |
 | C3 Cap reading width with spans | E09, E22, E25 |
 | C4 Group by tone, not by line | E28, E29, E31, E71 |
 | C5 Steep, short type scale | E02, E03, E25; ≥ 2 in apps and docs: E48, E49 (the site's own task pages run 24–40px over 14–16px) |
 | C6 One job per typeface | E02, E04, E05, E06 |
-| C7 Spend the signal once per view | E14, E15, E17; the chart clause comes from a test, not the site (see Tests) |
+| C7 Spend the signal once per view | E14, E15, E17 |
 | C8 Space by purpose | E21, E66 |
 | C9 Annotate, don't decorate | E10, E11, E45 |
 | C10 Float chrome, keep content clear | E39, E44, E46, E59, E79 |
