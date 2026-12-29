@@ -1,6 +1,6 @@
 {
   "name": "nothing-design",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Nothing's web design language (nothing.tech), distilled into portable composition rules for creating, refining and reviewing interfaces.",
   "author": { "name": "karagionikos" },
   "repository": "https://github.com/karagionikos/nothing-design",

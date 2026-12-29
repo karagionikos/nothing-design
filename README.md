@@ -82,6 +82,12 @@ Example prompts:
 - **Motion answers the user.** Content never animates on load or as it scrolls into view, and loops stop under reduced motion.
 - **Accessibility outranks fidelity.** Where the site falls short, the skill teaches the accessible version.
 
+## Status
+
+Version 1.1.0. The evidence was last checked against nothing.tech on 29 December 2026: of the 70 original findings, 51 held, 18 had changed and one could not be checked. See the [changelog](CHANGELOG.md) for what that changed in the skill, and the [test results](RESEARCH.md#tests) for how each version was tried on the same briefs.
+
+To report a poor result or a change on nothing.tech, [open an issue](https://github.com/karagionikos/nothing-design/issues/new/choose). To help, read [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Research
 
 Every rule traces to [RESEARCH.md](RESEARCH.md): an evidence log of 80 findings from nothing.tech at 390, 768, 1440 and 1920 px, captured on 27 November 2026 and checked again on 29 December 2026. It also holds a rule-to-evidence map, the test results, and a list of what was deliberately not adopted. The research file stays in the repository and is not installed with the skill.
