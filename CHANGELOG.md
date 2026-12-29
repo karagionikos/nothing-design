@@ -4,7 +4,7 @@ What you will notice after an update. IDs such as E13 are rows in [RESEARCH.md](
 
 ## 1.1.0 (29 December 2026)
 
-Every finding was checked against nothing.tech again: 51 of 70 held, 18 changed and one could not be checked.
+The 70 findings were compared with nothing.tech again: 51 held, 18 had changed and one could not be checked.
 
 **Brought up to date**
 
@@ -19,7 +19,7 @@ Every finding was checked against nothing.tech again: 51 of 70 held, 18 changed 
 - Dashboards put the list people act on beside the main figure, with charts after it (C1; see Tests).
 - Settings, docs and cart screens no longer fail the type-scale check at 32px over 16px (C5; E48, E49).
 - A brand with its own typeface and colours gets the low dial unless you ask for more, so results look less like Nothing (§1).
-- The settings, launch-page and docs examples now pass the skill's own rules.
+- Three worked examples (settings, launch page, docs) are corrected where they broke the skill's own rules.
 - On phones, an action bar over a list runs to the screen edges, so no cut-off text shows beneath it (COMPONENTS.md §5; see Tests).
 - The motion rule no longer contradicts itself: content never animates as it scrolls into view, while the navigation still hides and returns (§7; E39, E44, E73).
 - If you call the skill with a request, it starts on it instead of greeting you first.

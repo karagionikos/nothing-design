@@ -287,7 +287,7 @@ Run on 29 December 2026 with Claude Code 2.1.358 and `claude-sonnet-5-6` at medi
 | --- | --- |
 | Format | `agentskills validate` and `claude plugin validate . --strict` pass; budgets hold; every pointer resolves |
 | Install | The `skills` CLI lists one skill and copies only its five files; the plugin installs into an empty home folder |
-| Swap | With another company's name and logo on the refined dashboard, a fresh agent took it for that company's own. Asked which design languages it recalled, it named GOV.UK, Adobe and IBM Carbon, all as weak likenesses, and not Nothing |
+| Swap | With an invented ferry company's name and logo on the refined dashboard, a fresh agent took it for that company's own. Asked which design languages it recalled, it named GOV.UK, Adobe and IBM Carbon, all as weak likenesses, and not Nothing |
 | Triggers | 10 of 10. The skill loaded for five prompts that name, review against or adapt the look, and stayed out of five others, including "Nothing shows up on this page", "The cart has nothing in it" and "Restyle this dashboard" |
 | Fresh eyes | Given only `SKILL.md`, an agent named the right file for three of four tasks and hesitated over EXAMPLES.md. After its pointer was reworded: four of four |
 

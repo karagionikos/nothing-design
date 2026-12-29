@@ -107,8 +107,8 @@ The first prompt said "without copying it" and came out at the medium dial, so t
 
 | Before | With the skill |
 | --- | --- |
-| ![Delay dashboard: four equal cards, a wide hourly chart, and the departures cut off below it, at 390](output/railway-before-390.webp) | ![The same dashboard led by 418 delay minutes, with all ten departures beside it, at 390](output/railway-after-390.webp) |
-| ![My loans page: a teal menu bar, six loans in a bordered table, and three bordered cards beside it, at 390](output/library-before-390.webp) | ![The same page led by the headline 1 book overdue, 1 due tomorrow, with one filled Renew all button, at 390](output/library-after-390.webp) |
+| ![Delay dashboard on a phone: four cards, two by two, then the hourly chart, with the departures starting at the bottom edge](output/railway-before-390.webp) | ![The same dashboard on a phone: 418 delay minutes first, then the departures, over a fixed Post service alert button](output/railway-after-390.webp) |
+| ![My loans page on a phone: a two-row teal menu above the first three loans](output/library-before-390.webp) | ![The same page on a phone: a one-row menu, the headline 1 book overdue, 1 due tomorrow, four loans and a fixed Renew all button](output/library-after-390.webp) |
 | ![Dark launch page for the Lull radio with the logo, name, headline and price all in dot-matrix type, at 390](output/radio-before-390.webp) | ![The same dark page with only the product name in dot-matrix, a serif headline and one orange Pre-order button, at 390](output/radio-after-390.webp) |
 
 </details>

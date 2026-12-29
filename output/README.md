@@ -22,6 +22,8 @@ The *before* page was built by the same model without the skill, asked for "the 
 
 ## Bedside radio (Create, with and without the skill)
 
+This is the second prompt. The first opened "Build a launch page for the Lull, a bedside radio without a screen, by Haldrow, in the spirit of nothing.tech but without copying it", and was otherwise the same. The skill took it as the medium dial. This pair is here to show the high dial, so the prompt was changed for both sides, and the first run of each is shown.
+
 > Build a launch page for the Lull, a bedside radio without a screen, by Haldrow, and make it openly Nothing-style: the full look of nothing.tech, dark product page and dot-matrix naming included, with none of Nothing's own fonts, logo or names. Haldrow is new: it has no typeface, no logo and no colours yet, so choose them; use only openly licensed fonts. There is no photography, so draw the radio yourself in SVG or CSS: a small square block with a round fabric speaker and one large dial. Plain HTML, CSS and JavaScript in this folder, starting at index.html.
 >
 > Use exactly this copy:
